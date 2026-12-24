@@ -1,0 +1,41 @@
+/* StoreRuler layout corrections. Loaded after premium.css; original engines stay untouched. */
+body.ss-workspace .ss-dialog>form>.ss-form-grid{align-items:start}
+body.ss-workspace .ss-dialog>form>.ss-form-grid>:not(.ss-field){grid-column:1/-1;min-width:0}
+body.ss-workspace .ss-dialog>form>.ss-form-grid>.ss-field:has(textarea){grid-column:1/-1;min-width:0}
+body.ss-workspace .ss-dialog>form>.ss-form-grid>.ss-button{justify-self:start}
+body.ss-workspace .ss-dialog .ss-price-band{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 12px;grid-column:1/-1;min-width:0;padding:10px 0;border-bottom:1px solid var(--ss-line)}
+body.ss-workspace .ss-dialog .ss-price-band>.ss-field{min-width:0}
+body.ss-workspace .ss-dialog .ss-price-band>.ss-field:has(input):first-child{grid-column:auto}
+body.ss-workspace .ss-dialog .ss-gift-card-code strong{display:block;font:600 1.5rem/1.3 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.06em;word-break:break-all}
+body.ss-workspace .ss-dialog .ss-market-table td small{display:block;margin-top:3px;color:var(--ss-muted)}
+body.ss-workspace .ss-dialog .ss-market-choices{display:grid;gap:6px;max-height:320px;overflow:auto;margin:8px 0 0}
+body.ss-workspace #ss-app .ss-today-cards>a[data-tone=primary]{background:var(--ss-accent);border-color:var(--ss-accent);color:#fff}
+body.ss-workspace #ss-app .ss-today-cards>a[data-tone=primary] :is(strong,small){color:#fff}
+body.ss-workspace #ss-app .ss-today-cards>a[data-tone=primary] .ss-today-count{background:rgba(255,255,255,.18);color:#fff}
+body.ss-workspace .ss-counter-detail{top:0}
+body.ss-workspace :is(.ss-smart-preview,.rpsw-checkout,.stwc-side-card,.qg-qb-preview){top:84px}
+body.ss-workspace #ss-message{position:fixed;top:80px;right:24px;left:auto;width:min(420px,calc(100vw - 32px));z-index:9970;margin:0;pointer-events:none}
+body.ss-workspace #ss-message:empty{padding:0;border:0;background:none;box-shadow:none;min-height:0}
+body.ss-workspace #ss-message> :is(.ss-success,.ss-error){position:relative;margin:0;padding-right:42px;box-shadow:var(--ss-shadow-md);pointer-events:auto}
+body.ss-workspace #ss-message .ss-notice-dismiss{position:absolute;right:8px;top:7px;min-width:30px;min-height:30px;border:0;border-radius:6px;background:transparent;color:inherit;cursor:pointer;font-size:20px;line-height:1}
+body.ss-workspace #ss-message .ss-notice-dismiss:hover,body.ss-workspace #ss-message .ss-notice-dismiss:focus-visible{background:rgba(0,0,0,.08);outline-offset:2px}
+body.ss-workspace #ss-app .ss-desk-wide.has-detail{overflow:visible;border:0;border-radius:0}
+body.ss-workspace #ss-app .ss-order-jumps{scroll-margin-top:136px}
+body.ss-workspace #ss-app .ss-tabs>button.ss-button{border:0;border-bottom:2px solid transparent;border-radius:0;background:transparent;box-shadow:none;color:var(--ss-muted);font-weight:600}
+body.ss-workspace #ss-app .ss-tabs>button.ss-button:hover{background:var(--ss-hover);color:var(--ss-ink)}
+body.ss-workspace #ss-app .ss-tabs>button.ss-button[aria-selected=true],body.ss-workspace #ss-app .ss-tabs>button.ss-button[aria-pressed=true]{border-bottom-color:var(--ss-accent);color:var(--ss-accent)}
+body.ss-workspace #ss-app .ss-actions>.ss-button[aria-pressed=true]{background:var(--ss-accent);border-color:var(--ss-accent);color:#fff}
+body.ss-workspace #ss-app .ss-card-head{flex-wrap:wrap}
+body.ss-workspace #ss-app .ss-card-head h3{min-width:0;overflow-wrap:anywhere}
+body.ss-workspace #ss-app .ss-card-head .ss-state{white-space:normal;max-width:100%}
+body.ss-workspace #ss-app :is(.ss-sale-main,.ss-sale-sidebar)>.ss-panel{padding:0;box-shadow:none;border:0;background:transparent}
+@media(min-width:1001px){body.ss-workspace #ss-app .ss-order-section{scroll-margin-top:136px}}
+@media(max-width:1180px){body.ss-workspace :is(.rpsw-checkout,.stwc-side-card,.qg-qb-preview){top:auto}}
+@media(max-width:782px){body.ss-workspace #ss-app .ss-order-list .ss-table{min-width:0;width:100%}}
+@media(max-width:600px){body.ss-workspace #ss-app .ss-order-list .ss-table td.ss-empty{position:static;display:block;grid-column:1/-1;width:auto;padding:18px 4px;text-align:left}body.ss-workspace #ss-message{right:16px;top:72px}}
+@media(max-width:520px){body.ss-workspace .ss-dialog .ss-price-band{grid-template-columns:1fr}body.ss-workspace .ss-dialog .ss-price-band>.ss-field{grid-column:1/-1}}
+/* Phones (up to 782px): the screen's help is one line, its title, that opens the rest (shell.js folds it into .ss-job-fold; P1-20). */
+@media(max-width:782px){body.ss-workspace :is(#wpbody-content .ss-job-help.is-folded,.ss-job-help.is-folded){display:block;padding:0;gap:0}body.ss-workspace .ss-job-fold>summary{display:flex;align-items:center;gap:8px;min-height:40px;padding:8px 12px;cursor:pointer}body.ss-workspace .ss-job-fold>summary>strong{flex:1 1 auto;min-width:0;white-space:normal;overflow-wrap:anywhere}body.ss-workspace .ss-job-fold[open]>summary{border-bottom:1px solid var(--ss-line)}body.ss-workspace .ss-job-fold>:not(summary){margin:8px 12px!important}body.ss-workspace .ss-job-fold>p{color:var(--ss-muted);font-size:13px!important}}
+/* StoreRuler Pro's page: "Example data" is said once, under the feature pictures. */
+body.ss-workspace .ss-job-fold>summary::after{content:'▾';flex:0 0 auto}body.ss-workspace .ss-job-fold[open]>summary::after{content:'▴'}
+body.ss-workspace .ss-pro .ss-pro-shot-note{margin:4px 0 18px;color:var(--ss-ink-2,var(--ss-muted));font-size:12px;line-height:1.5}

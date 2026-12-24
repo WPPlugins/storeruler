@@ -1,0 +1,35 @@
+/* Scoped product creation workspace: existing native form fields and permissions. */
+body.ss-workspace dialog.ss-product-add{width:min(900px,calc(100vw - 32px));max-width:900px;max-height:calc(100dvh - 40px)}
+body.ss-workspace .ss-product-add>form>.ss-form-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+body.ss-workspace .ss-dialog.ss-product-add>form>.ss-form-grid>.ss-product-column{grid-column:auto;min-width:0;display:grid;align-content:start;gap:18px}
+body.ss-workspace .ss-product-add .ss-product-section{border:1px solid var(--ss-line);border-radius:var(--ss-radius);padding:18px;margin:0;background:var(--ss-paper);box-sizing:border-box}
+
+body.ss-workspace .ss-product-add .ss-product-section legend{padding:0 7px;font-size:14px;font-weight:700;color:var(--ss-ink)}
+body.ss-workspace .ss-product-add .ss-product-section-fields{display:grid;gap:12px;min-width:0}
+body.ss-workspace .ss-product-add .ss-product-section-fields>*{min-width:0;margin:0}
+body.ss-workspace .ss-product-add .ss-product-section-fields input,body.ss-workspace .ss-product-add .ss-product-section-fields select{min-width:0;max-width:100%;box-sizing:border-box}
+body.ss-workspace .ss-product-add .ss-product-photo{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+body.ss-workspace .ss-product-add .ss-product-photo>span,body.ss-workspace .ss-product-add .ss-product-photo>div{grid-column:1/-1}
+body.ss-workspace .ss-product-add .ss-product-photo img{object-fit:cover;border-radius:var(--ss-radius-sm)}
+body.ss-workspace .ss-product-add .ss-product-supply{padding:16px 18px;border:1px solid var(--ss-line);border-radius:var(--ss-radius);min-width:0}
+body.ss-workspace .ss-product-add .ss-product-supply[open]{display:grid;gap:12px}
+body.ss-workspace .ss-product-add .ss-product-supply summary{font-weight:700;cursor:pointer}
+body.ss-workspace .ss-product-add .ss-product-supply>input{width:100%;min-width:0;box-sizing:border-box}
+body.ss-workspace .ss-product-add .ss-product-purchase{display:grid;gap:12px}
+body.ss-workspace .ss-product-add .ss-product-variant{grid-column:1/-1;padding:16px;text-decoration:none;color:var(--ss-ink)}
+body.ss-workspace .ss-product-add>form>.ss-note{margin:0 0 18px;font-size:12px;line-height:1.65}
+body.ss-workspace .ss-product-add>form>.ss-actions:last-child .ss-button{white-space:normal}
+body.ss-workspace .ss-product-kind-dialog .ss-note{margin:0}
+@media(max-width:650px){
+ body.ss-workspace dialog.ss-product-add{width:calc(100vw - 20px);max-height:calc(100dvh - 20px)}
+ body.ss-workspace .ss-product-add>form>.ss-form-grid{grid-template-columns:minmax(0,1fr)}
+ 
+ 
+ body.ss-workspace .ss-product-add .ss-product-section{padding:14px}
+ body.ss-workspace .ss-product-add>form>.ss-actions:last-child{align-items:stretch;flex-wrap:nowrap}
+ body.ss-workspace .ss-product-add>form>.ss-actions:last-child .primary{flex:1}
+}
+
+body.ss-workspace .ss-product-add-purchase .ss-product-supply>input:disabled,body.ss-workspace .ss-product-add-purchase .ss-product-supply>button:disabled{display:none}
+
+

@@ -1,0 +1,17 @@
+/* The SEO health summary on the Marketing page (seo-health.js). */
+.ss-seo-health-head{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center}
+.ss-seo-health-score{display:grid;grid-template-columns:auto auto;align-items:baseline;gap:2px 8px;min-width:150px}
+.ss-seo-health-number{font-size:40px;line-height:1;font-weight:700}
+.ss-seo-health-score meter{grid-column:1/-1;width:100%;height:10px}
+.ss-seo-health-grade{grid-column:1/-1;font-weight:600}
+.ss-seo-health-score.is-good .ss-seo-health-grade{color:#00733b}
+.ss-seo-health-score.is-fair .ss-seo-health-grade{color:#8a5a00}
+.ss-seo-health-score.is-poor .ss-seo-health-grade{color:#b32d2e}
+.ss-seo-health-issues{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.ss-seo-health-issues li{border-left:4px solid #c3c4c7;padding:6px 12px;background:#fff}
+.ss-seo-health-issues li.is-critical{border-left-color:#b32d2e}
+.ss-seo-health-issues li.is-warning{border-left-color:#dba617}
+.ss-seo-health-issues p{margin:4px 0 0}
+.ss-seo-health-level{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:#50575e}
+.ss-seo-health-fix{margin-top:16px}
+.ss-seo-health-fix .ss-note{margin-top:6px}

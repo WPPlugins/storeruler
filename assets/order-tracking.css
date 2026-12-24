@@ -1,0 +1,37 @@
+/* "Where is my order?" takes the theme's fonts, colours and buttons: lines and tints come from currentColor. */
+.ss-tracking{box-sizing:border-box;max-width:46rem;margin:1.5em 0;padding:1.25em;border:1px solid currentColor;border-color:color-mix(in srgb,currentColor 20%,transparent);border-radius:4px;text-align:start}
+.ss-tracking *,.ss-tracking *::before,.ss-tracking *::after{box-sizing:inherit}
+.ss-tracking__title{margin:0 0 .4em}
+.ss-tracking__help{margin:0 0 1em}
+.ss-tracking__form{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:.75em 1em;align-items:end}
+.ss-tracking__field{display:grid;gap:.3em;margin:0}
+:where(.ss-tracking__field) input{width:100%;min-height:2.75em;padding:.5em .6em;font:inherit}
+.ss-tracking__actions{margin:0}
+.ss-tracking__actions .button{min-height:2.75em}
+.ss-tracking__form[aria-busy="true"] .button{cursor:progress;opacity:.7}
+.ss-tracking__result:not(:empty){margin-top:1em}
+.ss-tracking__result:focus{outline:2px solid currentColor;outline-offset:4px}
+.ss-tracking__result:focus:not(:focus-visible){outline:none}
+.ss-tracking__wait{margin:0}
+.ss-tracking__message{padding:.75em 1em;border-inline-start:3px solid currentColor;background:color-mix(in srgb,currentColor 6%,transparent)}
+.ss-tracking__message p{margin:0 0 .5em}
+.ss-tracking__message p:last-child{margin-bottom:0}
+.ss-tracking__card{padding-top:1em;border-top:1px solid color-mix(in srgb,currentColor 20%,transparent)}
+.ss-tracking__meta{margin:0;font-size:.875em}
+.ss-tracking__status{margin:.2em 0 .7em}
+.ss-tracking__steps{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;margin:0 0 1em;padding:0;list-style:none;border:1px solid color-mix(in srgb,currentColor 25%,transparent);border-radius:4px}
+.ss-tracking__steps li{margin:0;padding:.6em .4em;text-align:center;font-size:.875em;border-inline-end:1px solid color-mix(in srgb,currentColor 25%,transparent)}
+.ss-tracking__steps li:last-child{border-inline-end:0}
+.ss-tracking__steps .is-done{background:color-mix(in srgb,currentColor 7%,transparent)}
+.ss-tracking__steps .is-current{font-weight:700;background:color-mix(in srgb,currentColor 14%,transparent)}
+.ss-tracking__note{margin:0 0 .75em;font-weight:600}
+.ss-tracking__facts{display:flex;flex-wrap:wrap;gap:.5em 2em;margin:0 0 .25em}
+.ss-tracking__facts div{display:grid;gap:.1em}
+.ss-tracking__facts dt{font-size:.8125em}
+.ss-tracking__facts dd{margin:0;font-weight:600}
+.ss-tracking__privacy{margin:0 0 1em;font-size:.8125em}
+.ss-tracking__parcels{margin:0;padding:0;list-style:none}
+.ss-tracking__parcels li{display:flex;flex-wrap:wrap;gap:.25em 1em;margin:0;padding:.6em 0;border-top:1px solid color-mix(in srgb,currentColor 20%,transparent)}
+.ss-tracking__contact{margin:1em 0 0}
+.ss-tracking .screen-reader-text{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+@media (max-width:480px){.ss-tracking{padding:1em}.ss-tracking__steps{grid-auto-flow:row;grid-auto-columns:auto}.ss-tracking__steps li{text-align:start;border-inline-end:0;border-bottom:1px solid color-mix(in srgb,currentColor 25%,transparent)}.ss-tracking__steps li:last-child{border-bottom:0}}

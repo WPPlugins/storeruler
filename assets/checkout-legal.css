@@ -1,0 +1,40 @@
+/* The checkout's contract window, the essentials above the order button, the consent line and the order's kept documents (CheckoutLegal). Neutral by
+   design: colours and fonts come from the theme (the StoreRuler theme's --sr-* tokens when present), text is at least
+   16px (the regulation asks for 12 points). */
+.storesuit-legal-essentials{margin:16px 0 12px;padding:14px 16px;border:1px solid var(--sr-line,rgba(0,0,0,.14));border-radius:var(--sr-radius,8px);background:var(--sr-surface,transparent);color:var(--sr-ink,inherit);font-size:14px;line-height:1.45}
+.storesuit-legal-essentials__title{margin:0 0 8px;font-weight:600;font-size:15px}
+.storesuit-legal-essentials dl{display:grid;gap:6px;margin:0}
+.storesuit-legal-essentials dl>div{display:grid;grid-template-columns:92px minmax(0,1fr);gap:8px}
+.storesuit-legal-essentials dt{margin:0;color:var(--sr-muted,inherit);font-weight:500}
+.storesuit-legal-essentials dd{margin:0;overflow-wrap:anywhere}
+.storesuit-legal-essentials small{color:var(--sr-muted,inherit);font-size:12px}.storesuit-legal-consent label{line-height:1.5}
+.storesuit-legal-open{font-weight:600;text-decoration:underline;text-underline-offset:2px}
+html.storesuit-legal-is-open{overflow:hidden}
+.storesuit-legal-dialog{width:min(860px,calc(100vw - 32px));max-height:min(88vh,920px);padding:0;border:0;border-radius:var(--sr-panel-radius,12px);background:var(--sr-canvas,#fff);color:var(--sr-ink,#111);box-shadow:0 24px 64px rgba(0,0,0,.28);overflow:hidden}
+.storesuit-legal-dialog[open]{display:flex;flex-direction:column}
+.storesuit-legal-dialog::backdrop{background:rgba(15,17,21,.55)}
+.storesuit-legal-dialog__head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;border-bottom:1px solid var(--sr-line,rgba(0,0,0,.12))}
+.storesuit-legal-dialog__head h2{margin:0;font-size:18px;line-height:1.3}
+.storesuit-legal-dialog__x{flex:none;display:grid;place-items:center;width:40px;height:40px;margin:0;padding:0;border:0;border-radius:50%;background:transparent;color:inherit;font-size:26px;line-height:1;cursor:pointer}
+.storesuit-legal-dialog__x:hover{background:var(--sr-field1,rgba(0,0,0,.06))}
+.storesuit-legal-dialog__body{flex:1 1 auto;min-height:120px;padding:8px 24px 24px;overflow:auto;overscroll-behavior:contain}
+.storesuit-legal-dialog__foot{display:flex;justify-content:flex-end;gap:10px;padding:12px 20px;border-top:1px solid var(--sr-line,rgba(0,0,0,.12))}
+.storesuit-legal-dialog__foot .button{margin:0}
+.storesuit-legal-dialog__foot .storesuit-legal-dialog__print{background:transparent!important;color:var(--sr-ink,inherit)!important;box-shadow:inset 0 0 0 1px var(--sr-line,rgba(0,0,0,.2))!important}
+.storesuit-legal-dialog__wait{color:var(--sr-muted,inherit)}
+.storesuit-legal-document{font-size:16px;line-height:1.6}
+.storesuit-legal-document h2{margin:16px 0 8px;font-size:20px;letter-spacing:-.01em}
+.storesuit-legal-document h3{margin:22px 0 8px;font-size:16px}
+.storesuit-legal-document p,.storesuit-legal-document li{margin:0 0 10px}
+.storesuit-legal-document ul,.storesuit-legal-document ol{margin:0 0 12px;padding-inline-start:22px}
+.storesuit-legal-document table{width:100%;margin:6px 0 14px;border-collapse:collapse;font-size:15px}
+.storesuit-legal-document th,.storesuit-legal-document td{padding:7px 10px;border:1px solid var(--sr-line,rgba(0,0,0,.14));text-align:left;vertical-align:top}
+.storesuit-legal-document .storesuit-legal-parties th,.storesuit-legal-document .storesuit-legal-totals th{width:34%;font-weight:500;color:var(--sr-muted,inherit)}
+.storesuit-legal-document .storesuit-legal-goods thead th{font-weight:600}
+.storesuit-legal-document small{font-size:13px;color:var(--sr-muted,inherit)}
+.storesuit-legal-document em{color:var(--sr-muted,inherit)}
+.storesuit-legal-order{margin-top:32px}
+.storesuit-legal-kept{margin:0 0 8px;border:1px solid var(--sr-line,rgba(0,0,0,.14));border-radius:var(--sr-radius,8px)}
+.storesuit-legal-kept>summary{padding:12px 14px;font-weight:600;cursor:pointer}
+.storesuit-legal-kept>.storesuit-legal-document{padding:0 16px 12px;max-height:60vh;overflow:auto}
+@media (max-width:600px){.storesuit-legal-dialog{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0}.storesuit-legal-dialog__body{padding:4px 16px 16px}.storesuit-legal-document table{font-size:14px}.storesuit-legal-essentials dl>div{grid-template-columns:1fr;gap:0}}

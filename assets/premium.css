@@ -1,0 +1,757 @@
+/* StoreRuler Premium (0.62): one visual layer over every StoreRuler screen and the included tools' screens. It loads last and
+   only restyles: layout, markup and behaviour stay where they are. Tokens first; the tools follow the same tokens through
+   their own variables (rpsw, qvp, stwc, qg). */
+body.ss-workspace{
+ --ss-font:"Inter var","Inter",-apple-system,BlinkMacSystemFont,"Segoe UI Variable Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+ --ss-bg:#f5f6f8;--ss-paper:#fff;--ss-ink:#101828;--ss-ink-2:#344054;--ss-muted:#667085;--ss-faint:#98a2b3;
+ --ss-line:#e4e7ec;--ss-line-2:#f0f2f5;--ss-hover:#f9fafb;
+ --ss-accent:#4f46e5;--ss-accent-2:#4338ca;--ss-soft:#eef2ff;--ss-soft-2:#e0e7ff;--ss-ring:rgba(79,70,229,.28);
+ --ss-ok:#067647;--ss-ok-bg:#ecfdf3;--ss-ok-line:#abefc6;
+ --ss-warn:#b54708;--ss-warn-bg:#fffaeb;--ss-warn-line:#fedf89;
+ --ss-bad:#b42318;--ss-bad-bg:#fef3f2;--ss-bad-line:#fecdca;
+ --ss-info:#026aa2;--ss-info-bg:#f0f9ff;--ss-info-line:#b9e6fe;
+ --ss-violet:#5925dc;--ss-violet-bg:#f4f3ff;
+ --ss-radius:12px;--ss-radius-sm:8px;--ss-radius-lg:16px;
+ --ss-shadow-xs:0 1px 2px rgba(16,24,40,.05);
+ --ss-shadow-sm:0 1px 3px rgba(16,24,40,.08),0 1px 2px rgba(16,24,40,.04);
+ --ss-shadow-md:0 8px 20px -4px rgba(16,24,40,.10),0 3px 6px -2px rgba(16,24,40,.05);
+ --ss-shadow-lg:0 24px 48px -12px rgba(16,24,40,.22);
+ --ss-top:#111a35;--ss-top-2:#151b2e;--ss-top-ink:#cfd5e3;
+ --rpsw-bg:var(--ss-bg);--rpsw-card:var(--ss-paper);--rpsw-ink:var(--ss-ink);--rpsw-mut:var(--ss-muted);--rpsw-line:var(--ss-line);--rpsw-primary:var(--ss-accent);--rpsw-primary-d:var(--ss-accent-2);--rpsw-accent:var(--ss-accent);--rpsw-radius:12px;--rpsw-shadow:var(--ss-shadow-xs);
+ background:var(--ss-bg);color:var(--ss-ink);font-family:var(--ss-font);font-size:14px;line-height:1.55;
+ -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+}
+body.ss-workspace :is(input,select,textarea,button,.button){font-family:var(--ss-font)}
+.ss-workspace :is(.qvp-wrap,.qvp-app){--qvp-accent:var(--ss-accent);--qvp-accent-2:var(--ss-accent-2);--qvp-accent-soft:var(--ss-soft);--qvp-ink:var(--ss-ink);--qvp-mut:var(--ss-muted);--qvp-line:var(--ss-line);--qvp-line-soft:var(--ss-line-2);--qvp-bg:var(--ss-bg)}
+.ss-workspace .stwc-app{--stwc-primary:var(--ss-accent);--stwc-primary-2:var(--ss-accent-2);--stwc-primary-soft:var(--ss-soft);--stwc-ink:var(--ss-ink);--stwc-text:var(--ss-ink);--stwc-muted:var(--ss-muted);--stwc-border:var(--ss-line);--stwc-bg:var(--ss-bg)}
+.ss-workspace .qg-wrap{--qg-brand:var(--ss-accent);--qg-brand-2:var(--ss-accent-2);--qg-brand-dark:var(--ss-top);--qg-radius:12px;--qg-shadow:var(--ss-shadow-xs)}
+
+/* ---- Type ------------------------------------------------------------------------------------------------------- */
+body.ss-workspace :is(h1,h2,h3,h4),
+body.ss-workspace :is(.ss-section h2,.ss-dialog h2,.ss-detail-top h2,.ss-page-heading h1),
+body.ss-workspace :is(.qvp-hero,.stwc-hero,.qg-head,.scwc-overview .scwc-hero) :is(h1,h2){font-family:var(--ss-font)!important;color:var(--ss-ink)!important;letter-spacing:-.02em;text-shadow:none}
+body.ss-workspace h1,body.ss-workspace .ss-page-heading h1,body.ss-workspace :is(.qvp-hero,.stwc-hero,.qg-head,.scwc-overview .scwc-hero) :is(h1,h2){font-size:26px!important;line-height:1.25!important;font-weight:650!important}
+body.ss-workspace :is(.ss-section h2,h2){font-size:18px;line-height:1.35;font-weight:650}
+body.ss-workspace h3{font-size:15px;line-height:1.4;font-weight:600}
+body.ss-workspace :is(.ss-number,.ss-kpis strong,.ss-metric strong,td){font-variant-numeric:tabular-nums}
+body.ss-workspace .ss-number{font-weight:650;letter-spacing:-.02em}
+body.ss-workspace :is(.ss-muted,.ss-page-heading p,.ss-detail-meta){color:var(--ss-muted)}
+body.ss-workspace #wpbody-content a:not(.ss-card):not(.ss-button):not(.button):not(.button-primary):not(.rpsw-optab):not(.rpsw-navlink):not(.ss-mega-link){color:var(--ss-accent);text-decoration-color:rgba(79,70,229,.35);text-underline-offset:2px}
+
+/* ---- Top bar and menus -------------------------------------------------------------------------------------------- */
+body.ss-workspace .ss-topbar{background:var(--ss-top);border-bottom:1px solid rgba(255,255,255,.06);box-shadow:0 1px 0 rgba(0,0,0,.2),0 10px 30px -10px rgba(11,16,32,.45)}
+body.ss-workspace .ss-topbar .ss-wordmark{display:inline-flex;align-items:center;font-size:0!important;line-height:1;color:#fff!important}
+body.ss-workspace .ss-topbar .ss-wordmark::before{content:"";flex:none;width:156px;height:26px;background:url(storeruler-logo-light.svg) no-repeat left center/contain;transform:translateY(-1px)}@media(min-width:1121px) and (max-width:1439px){body.ss-workspace .ss-topbar .ss-wordmark::before{width:20px;background-image:url(storeruler-icon.svg)}}
+body.ss-workspace :is(.ss-global-nav>.ss-top-today,.ss-mega-group>summary){color:var(--ss-top-ink);font-weight:550;border-bottom-width:2px}
+body.ss-workspace :is(.ss-global-nav>.ss-top-today:hover,.ss-mega-group>summary:hover,.ss-mega-group[open]>summary){background:rgba(255,255,255,.06);color:#fff}
+body.ss-workspace :is(.ss-global-nav>.ss-top-today[aria-current=page],.ss-mega-group>summary[data-current=true]){color:#fff;border-bottom-color:#818cf8}
+body.ss-workspace .ss-mega-panel{background:var(--ss-paper);border:1px solid var(--ss-line);border-top:0;border-radius:0 0 var(--ss-radius-lg) var(--ss-radius-lg);box-shadow:var(--ss-shadow-lg)}
+body.ss-workspace :is(.ss-mega-eyebrow,.ss-mega-columns h2){color:var(--ss-faint);font-size:11px;letter-spacing:.08em;font-weight:650}
+body.ss-workspace .ss-mega-link{border-radius:var(--ss-radius-sm);transition:background .12s}
+body.ss-workspace .ss-mega-link:hover{background:var(--ss-soft)}
+body.ss-workspace .ss-top-search input[type=search]{border:1px solid rgba(255,255,255,.12)!important;border-radius:var(--ss-radius-sm);background:rgba(255,255,255,.07)!important;color:#fff!important;font-size:13px}
+body.ss-workspace .ss-top-search input::placeholder{color:#8f99b3!important}
+body.ss-workspace .ss-top-search input:focus{border-color:#818cf8!important;outline:0;box-shadow:0 0 0 4px rgba(129,140,248,.25)}
+body.ss-workspace .ss-top-search-results{background:var(--ss-paper);border:1px solid var(--ss-line);border-radius:var(--ss-radius);box-shadow:var(--ss-shadow-lg)}
+body.ss-workspace .ss-account-menu>summary{color:var(--ss-top-ink)}
+
+/* ---- Surfaces ------------------------------------------------------------------------------------------------------ */
+body.ss-workspace #wpbody-content{padding:28px 32px 56px}
+body.ss-workspace :is(.ss-panel,.ss-card,.ss-journey-card,.ss-dashboard-kpis,.ss-job-help,
+ .qvp-card,.stwc-card,.qg-card,.pdwc-card,.rpsw-section,.rpsw-cart-head,.scwc-start,.scwc-result,.components-card,.scwc-feature,.qvp-star,.qvp-acc){
+ background:var(--ss-paper);border:1px solid var(--ss-line);border-radius:var(--ss-radius);box-shadow:var(--ss-shadow-xs)}
+body.ss-workspace :is(.ss-panel,.ss-card){padding:20px 22px}
+body.ss-workspace .ss-card{transition:border-color .15s,box-shadow .15s,transform .15s}
+body.ss-workspace .ss-card:hover{border-color:var(--ss-soft-2);box-shadow:var(--ss-shadow-md);transform:translateY(-1px)}
+body.ss-workspace .ss-job-help{background:linear-gradient(180deg,#fff,#fcfcfd)}
+body.ss-workspace .ss-section{margin:26px 0 14px}
+body.ss-workspace .ss-page-heading{margin:0 0 24px}
+body.ss-workspace .ss-page-heading .ss-button{color:var(--ss-ink-2);border-color:#d0d5dd;background:var(--ss-paper)}
+
+/* ---- Buttons ------------------------------------------------------------------------------------------------------- */
+body.ss-workspace :is(.ss-button,.button,.qvp-btn,.stwc-btn,.rpsw-btn,.qg-btn,.page-title-action){
+ display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;padding:0 14px;border-radius:var(--ss-radius-sm);
+ font-size:13px;font-weight:600;line-height:1.2;box-shadow:var(--ss-shadow-xs);transition:background .12s,border-color .12s,box-shadow .12s,color .12s;text-decoration:none}
+body.ss-workspace :is(.ss-button,.button:not(.button-primary),.qvp-btn,.page-title-action,.components-button.is-secondary){background:var(--ss-paper);border:1px solid #d0d5dd;color:var(--ss-ink-2)}
+body.ss-workspace :is(.ss-button,.button:not(.button-primary),.page-title-action):hover{background:var(--ss-hover);border-color:#b9c0cc;color:var(--ss-ink)}
+body.ss-workspace :is(.ss-button.primary,.button-primary,.qvp-btn-primary,.stwc-btn--primary,.rpsw-btn.primary,.qg-btn-primary,.components-button.is-primary,.qvp-save-btn,.stwc-btn-primary){
+ background:var(--ss-accent)!important;border:1px solid var(--ss-accent)!important;color:#fff!important;box-shadow:0 1px 2px rgba(79,70,229,.25),inset 0 1px 0 rgba(255,255,255,.12)!important}
+body.ss-workspace :is(.ss-button.primary,.button-primary,.qvp-btn-primary,.stwc-btn--primary,.rpsw-btn.primary,.qg-btn-primary):hover{background:var(--ss-accent-2)!important;border-color:var(--ss-accent-2)!important}
+body.ss-workspace .ss-button.danger{background:var(--ss-paper);border-color:var(--ss-bad-line);color:var(--ss-bad)}
+body.ss-workspace .ss-button.danger:hover{background:var(--ss-bad-bg)}
+/* The new sale's channel: the chosen one is filled and ticked. The button rules above (0,3,1; 0,4,1 on hover) outweighed
+   design.css's selected state (0,3,0), so every channel looked the same (persona fixes B09, P1-10). Text starts at the left. */
+body.ss-workspace #ss-app .ss-channel-picker .ss-button{justify-content:flex-start;text-align:start}
+body.ss-workspace #ss-app .ss-channel-picker .ss-button[aria-pressed=true],body.ss-workspace #ss-app .ss-channel-picker .ss-button[aria-pressed=true]:hover{background:var(--ss-soft);border-color:var(--ss-accent);color:var(--ss-accent);box-shadow:inset 0 0 0 1px var(--ss-accent);font-weight:650}
+body.ss-workspace #ss-app .ss-channel-picker .ss-button[aria-pressed=true]::before{content:'\2713';margin-inline-end:6px}
+body.ss-workspace .ss-button.ss-quiet{border-color:transparent;background:transparent;box-shadow:none;color:var(--ss-muted)}
+body.ss-workspace .ss-button.ss-quiet:hover{background:var(--ss-hover);color:var(--ss-ink)}
+body.ss-workspace :is(.ss-button,.button):disabled{opacity:.5;cursor:not-allowed;box-shadow:none}
+body.ss-workspace :is(a,button,input,select,textarea,summary):focus-visible{outline:0;box-shadow:0 0 0 4px var(--ss-ring)!important;border-radius:var(--ss-radius-sm)}
+
+/* ---- Fields --------------------------------------------------------------------------------------------------------- */
+body.ss-workspace :is(input:not([type=checkbox]):not([type=radio]):not([type=hidden]):not([type=range]):not([type=color]):not([type=file]),select,textarea){
+ border:1px solid #d0d5dd;border-radius:var(--ss-radius-sm);background-color:var(--ss-paper);color:var(--ss-ink);box-shadow:var(--ss-shadow-xs);font-size:14px}
+body.ss-workspace :is(input[type=text],input[type=search],input[type=number],input[type=email],input[type=tel],input[type=url],input[type=date],input[type=password],select){min-height:38px;padding:0 12px}
+/* WordPress paints the select arrow 5–21px from the end edge: the end padding keeps the chosen text clear of it (Home's currency showed "USD" under the arrow). */
+body.ss-workspace select:not([multiple]){padding-inline-end:30px}
+body.ss-workspace textarea{padding:10px 12px}
+body.ss-workspace :is(input,select,textarea):focus{border-color:#a5b4fc!important;box-shadow:0 0 0 4px var(--ss-ring)!important;outline:0}
+body.ss-workspace .ss-field{gap:6px;color:var(--ss-ink-2);font-size:13px;font-weight:550}
+body.ss-workspace input[type=checkbox]{border-radius:5px;border-color:#d0d5dd}
+body.ss-workspace input[type=checkbox]:checked{background:var(--ss-accent);border-color:var(--ss-accent)}
+body.ss-workspace input[type=checkbox]:checked::before{content:"";display:block;width:5px;height:9px;margin:2px auto 0;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+body.ss-workspace input[type=checkbox]:indeterminate{background:var(--ss-accent);border-color:var(--ss-accent)}
+body.ss-workspace input[type=checkbox]:indeterminate::before{content:"";display:block;float:none;width:10px;height:2px;margin:calc(50% - 1px) auto 0;border:0;background:#fff;transform:none}
+body.ss-workspace input[type=radio]:checked::before{background:var(--ss-accent)}
+body.ss-workspace .ss-check{padding:12px 14px;border:1px solid var(--ss-line);border-radius:var(--ss-radius-sm);background:var(--ss-hover)}
+body.ss-workspace .ss-check:has(input:checked){border-color:#c7d2fe;background:var(--ss-soft)}
+
+/* ---- Tables ---------------------------------------------------------------------------------------------------------- */
+body.ss-workspace .ss-table-wrap{background:var(--ss-paper);border:1px solid var(--ss-line);border-radius:var(--ss-radius);box-shadow:var(--ss-shadow-xs)}
+body.ss-workspace .ss-table-wrap>.ss-table{margin:0}
+body.ss-workspace .ss-table th{background:#f9fafb;color:#475467;font-size:12px;font-weight:600;text-transform:none;letter-spacing:0;border-bottom:1px solid var(--ss-line);padding:11px 14px}
+body.ss-workspace .ss-table td{border-bottom:1px solid var(--ss-line-2);padding:13px 14px;color:var(--ss-ink-2)}
+body.ss-workspace .ss-table tbody tr:last-child td{border-bottom:0}
+body.ss-workspace .ss-table tbody tr:hover td{background:#fafaff}
+body.ss-workspace .wp-list-table{border:1px solid var(--ss-line);border-radius:var(--ss-radius);overflow:hidden;box-shadow:var(--ss-shadow-xs)}
+body.ss-workspace .wp-list-table th{background:#f9fafb;color:#475467;font-weight:600}
+
+/* ---- Tabs ---------------------------------------------------------------------------------------------------------- */
+body.ss-workspace .ss-tabs{gap:4px;border-bottom:1px solid var(--ss-line)}
+body.ss-workspace .ss-tabs button{padding:10px 12px;margin-bottom:-1px;border-bottom:2px solid transparent;color:var(--ss-muted);font-weight:550;border-radius:var(--ss-radius-sm) var(--ss-radius-sm) 0 0}
+body.ss-workspace .ss-tabs button:hover{color:var(--ss-ink);background:var(--ss-hover)}
+body.ss-workspace .ss-tabs button:is([aria-selected=true],[aria-pressed=true]){color:var(--ss-accent);border-bottom-color:var(--ss-accent);font-weight:650}
+
+/* ---- Badges and states ----------------------------------------------------------------------------------------------- */
+body.ss-workspace :is(.ss-state,.ss-flow-state){display:inline-flex;align-items:center;gap:6px;padding:3px 10px 3px 8px;border-radius:999px;font-size:12px;font-weight:600;line-height:1.5;white-space:nowrap;background:#f2f4f7;color:#344054;border:1px solid #eaecf0}
+body.ss-workspace :is(.ss-state,.ss-flow-state)::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.85}
+body.ss-workspace :is(.ss-state[data-status=pending],.ss-state[data-status=on-hold],.ss-flow-state[data-stage=preparing]){background:var(--ss-warn-bg);color:var(--ss-warn);border-color:var(--ss-warn-line)}
+body.ss-workspace :is(.ss-state[data-status=processing],.ss-flow-state[data-stage=new]){background:var(--ss-info-bg);color:var(--ss-info);border-color:var(--ss-info-line)}
+body.ss-workspace .ss-flow-state[data-stage=ready]{background:var(--ss-violet-bg);color:var(--ss-violet);border-color:#d9d6fe}
+body.ss-workspace .ss-flow-state[data-stage=dispatched]{background:var(--ss-soft);color:var(--ss-accent-2);border-color:var(--ss-soft-2)}
+body.ss-workspace :is(.ss-state[data-status=completed],.ss-flow-state[data-stage=done]){background:var(--ss-ok-bg);color:var(--ss-ok);border-color:var(--ss-ok-line)}
+body.ss-workspace :is(.ss-state[data-status=cancelled],.ss-state[data-status=refunded],.ss-state[data-status=failed],.ss-flow-state[data-stage=closed]){background:#f9fafb;color:#667085;border-color:#eaecf0}
+body.ss-workspace .ss-badge{min-width:20px;padding:0 7px;border-radius:999px;background:var(--ss-soft);color:var(--ss-accent-2);font-size:11px;font-weight:650;line-height:20px}
+
+/* ---- Messages and notes ---------------------------------------------------------------------------------------------- */
+body.ss-workspace .ss-note{background:#f8fafc;border:1px solid var(--ss-line-2);border-radius:10px;color:#475467;font-size:13px;line-height:1.6;padding:10px 14px}
+body.ss-workspace :is(.ss-success,.ss-error){border-radius:var(--ss-radius);box-shadow:var(--ss-shadow-sm);font-size:13px;padding:12px 16px}
+body.ss-workspace .ss-success{background:var(--ss-ok-bg);border-color:var(--ss-ok-line);color:#05603a}
+body.ss-workspace .ss-error{background:var(--ss-bad-bg);border-color:var(--ss-bad-line);color:#912018}
+body.ss-workspace .notice{border-radius:var(--ss-radius);box-shadow:var(--ss-shadow-xs)}
+
+/* ---- Dialogs ----------------------------------------------------------------------------------------------------------- */
+body.ss-workspace .ss-dialog{border:0;border-radius:var(--ss-radius-lg);padding:0;box-shadow:var(--ss-shadow-lg);width:min(640px,calc(100% - 32px));background:var(--ss-paper)}
+body.ss-workspace .ss-dialog>form{padding:22px 24px 0}
+/* A dialog built without a form (the new sale's option picker) keeps the same inner space (persona fixes B09, P1-25). */
+body.ss-workspace .ss-dialog:not(:has(>form)){padding:22px 24px}
+body.ss-workspace .ss-dialog>form>h2{font:650 18px/1.35 var(--ss-font)!important;margin:0 0 14px!important;padding-right:24px}
+body.ss-workspace .ss-dialog>form>.ss-actions:last-child{position:sticky;bottom:0;z-index:1;flex-direction:row-reverse;justify-content:flex-start;margin:20px -24px 0;padding:14px 24px;background:#f9fafb;border-top:1px solid var(--ss-line);border-radius:0 0 var(--ss-radius-lg) var(--ss-radius-lg)}
+body.ss-workspace .ss-dialog::backdrop{background:rgba(16,24,40,.5);backdrop-filter:blur(3px)}
+
+/* ---- Figures ----------------------------------------------------------------------------------------------------------- */
+body.ss-workspace :is(.ss-kpis>div,.ss-kpis>.ss-panel){background:var(--ss-paper);border:1px solid var(--ss-line);border-radius:var(--ss-radius);box-shadow:var(--ss-shadow-xs);padding:16px 18px}
+body.ss-workspace .ss-kpis>div>span:first-child{color:var(--ss-muted);font-size:12px;font-weight:550}
+body.ss-workspace .ss-metric>span{color:var(--ss-muted)}
+
+/* ---- Tools' own screens (headers stay quiet; their accents follow the tokens) ------------------------------------------ */
+body.ss-workspace :is(.qvp-hero,.stwc-hero,.qg-head,.scwc-overview .scwc-hero){background:transparent!important;border:0;border-bottom:1px solid var(--ss-line);box-shadow:none!important}
+body.ss-workspace :is(.rpsw-navlink.active,.rpsw-optab.active,.qvp-step.is-active){background:var(--ss-accent)!important;color:#fff!important}
+body.ss-workspace .rpsw-nav{border:1px solid var(--ss-line);border-radius:var(--ss-radius);background:var(--ss-paper);box-shadow:var(--ss-shadow-xs)}
+body.ss-workspace :is(.scwc-start-mark,.scwc-start-card-ico,.scwc-start-step-n,.scwc-feature-ico,.qvp-ic){color:var(--ss-accent)!important;background:var(--ss-soft)!important}
+body.ss-workspace :is(.scwc-pro-pill,.qvp-star-badge){background:var(--ss-accent)}
+body.ss-workspace .qg-chip{background:var(--ss-hover);border-color:var(--ss-line)}
+body.ss-workspace .qg-chip--on{background:var(--ss-ok-bg);color:var(--ss-ok);border-color:var(--ss-ok-line)}
+body.ss-workspace .nav-tab-active{border-bottom-color:var(--ss-accent);color:var(--ss-accent)}
+
+@media (max-width:782px){
+ body.ss-workspace #wpbody-content{padding:18px 16px 40px}
+ body.ss-workspace h1,body.ss-workspace .ss-page-heading h1{font-size:22px!important}
+ body.ss-workspace .ss-dialog>form{padding:18px 16px 0}
+ body.ss-workspace .ss-dialog>form>.ss-actions:last-child{margin:16px -16px 0;padding:12px 16px}
+}
+@media (prefers-reduced-motion:reduce){body.ss-workspace *{transition:none!important}}
+
+/* ---- Charts (charts.js) ------------------------------------------------------------------------------------------------ */
+body.ss-workspace{--ss-s0:#4f46e5;--ss-s1:#0e9384;--ss-s2:#f79009;--ss-s3:#e31b54;--ss-s4:#0ba5ec;--ss-s5:#7a5af8;--ss-chart-grid:#eef0f4;--ss-chart-axis:#98a2b3}
+/* Each chart part takes its series colour from one class: ss-chart-s0..5 sets --c, the part paints with it. */
+body.ss-workspace .ss-chart-s0{--c:var(--ss-s0)}body.ss-workspace .ss-chart-s1{--c:var(--ss-s1)}body.ss-workspace .ss-chart-s2{--c:var(--ss-s2)}body.ss-workspace .ss-chart-s3{--c:var(--ss-s3)}body.ss-workspace .ss-chart-s4{--c:var(--ss-s4)}body.ss-workspace .ss-chart-s5{--c:var(--ss-s5)}
+body.ss-workspace .ss-chart-box{position:relative}
+body.ss-workspace .ss-chart{display:block;width:100%;height:auto;overflow:visible;font-family:var(--ss-font)}
+body.ss-workspace .ss-chart-grid{stroke:var(--ss-chart-grid);stroke-width:1;shape-rendering:crispEdges}
+body.ss-workspace .ss-chart-axis{fill:var(--ss-chart-axis);font-size:11px;font-family:var(--ss-font);font-variant-numeric:tabular-nums}
+body.ss-workspace .ss-chart-empty-note{fill:var(--ss-faint);font-size:12px;font-family:var(--ss-font)}
+body.ss-workspace .ss-chart-stroke{fill:none;stroke:var(--c,var(--ss-s0));stroke-width:2.25;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+body.ss-workspace .ss-chart-area{animation:ss-chart-fade .7s ease-out both}
+body.ss-workspace .ss-chart-guide{stroke:#c3c8d2;stroke-width:1;stroke-dasharray:3 3;vector-effect:non-scaling-stroke}
+body.ss-workspace .ss-chart-dot{fill:#fff;stroke:var(--c,var(--ss-s0));stroke-width:2.5;vector-effect:non-scaling-stroke}
+body.ss-workspace .ss-chart-end{fill:var(--c,var(--ss-s0));stroke:#fff;stroke-width:2;vector-effect:non-scaling-stroke}
+body.ss-workspace .ss-chart-halo{fill:var(--c,var(--ss-s0));opacity:.16}
+body.ss-workspace .ss-chart-tip{position:absolute;left:0;top:0;z-index:5;min-width:150px;max-width:260px;padding:9px 12px 10px;background:rgba(16,24,40,.96);color:#fff;border-radius:10px;font-size:12px;line-height:1.45;box-shadow:0 12px 28px -8px rgba(16,24,40,.38),0 2px 6px rgba(16,24,40,.12);pointer-events:none;display:grid;gap:4px;transition:left .12s ease,top .12s ease}
+body.ss-workspace .ss-chart-tip[hidden]{display:none}
+body.ss-workspace .ss-chart-tip strong{margin-bottom:2px;font-size:11px;font-weight:600;letter-spacing:.02em;color:#c7d2fe}
+body.ss-workspace .ss-chart-tip-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px}
+body.ss-workspace .ss-chart-tip-row span{color:#d0d5dd;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body.ss-workspace .ss-chart-tip-row b{font-weight:650;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}
+body.ss-workspace .ss-chart-tip .ss-chart-key{box-shadow:0 0 0 2px rgba(255,255,255,.14)}
+body.ss-workspace .ss-chart-key{display:inline-block;width:9px;height:9px;border-radius:3px;background:var(--c,var(--ss-s0));flex:none}
+/* Columns (sales above the line, returns below it) */
+body.ss-workspace .ss-chart-col{fill:var(--c,var(--ss-s0));transform-box:fill-box;transform-origin:50% 100%;animation:ss-chart-rise .6s cubic-bezier(.2,.8,.2,1) both;transition:opacity .15s}
+body.ss-workspace .ss-chart-col.is-down{transform-origin:50% 0}
+body.ss-workspace .ss-chart.is-hovering .ss-chart-col:not(.is-active){opacity:.32}
+body.ss-workspace .ss-chart-zero{stroke:#cfd4dc;stroke-width:1;shape-rendering:crispEdges}
+body.ss-workspace .ss-chart-hover{fill:var(--ss-soft);opacity:.6}
+/* Ranked bars */
+body.ss-workspace .ss-chart-bars{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+body.ss-workspace .ss-chart-bars li{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"label value" "track track";align-items:baseline;gap:6px 12px;font-size:13px}
+body.ss-workspace .ss-chart-bar-label{grid-area:label;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ss-ink-2);font-weight:500}
+body.ss-workspace .ss-chart-bar-track{grid-area:track;display:block;height:8px;border-radius:999px;background:#f2f4f7;overflow:hidden}
+body.ss-workspace .ss-chart-bar{display:block;height:100%;border-radius:999px;background:var(--c,var(--ss-s0));transform-origin:0 50%;animation:ss-chart-grow .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 40ms)}
+@supports (background:color-mix(in srgb,red,blue)){body.ss-workspace .ss-chart-bar{background:linear-gradient(90deg,color-mix(in srgb,var(--c,var(--ss-s0)) 55%,#fff),var(--c,var(--ss-s0)))}}
+body.ss-workspace .ss-chart-bar-value{grid-area:value;font-weight:650;color:var(--ss-ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+/* Donut and legends */
+body.ss-workspace .ss-chart-donut{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+body.ss-workspace .ss-chart-donut>svg{flex:none;overflow:visible}
+body.ss-workspace .ss-chart-donut-bg{stroke:#f2f4f7;stroke-width:16}
+body.ss-workspace .ss-chart-donut-seg{stroke:var(--c,var(--ss-s0));stroke-width:16;animation:ss-chart-fade .6s ease-out both;transition:stroke-width .15s,opacity .15s}
+body.ss-workspace .ss-chart-donut-seg.is-active{stroke-width:20}
+body.ss-workspace .ss-chart-donut.is-hovering .ss-chart-donut-seg:not(.is-active){opacity:.3}
+body.ss-workspace .ss-chart-donut-value{font:700 17px var(--ss-font);fill:var(--ss-ink);letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+body.ss-workspace .ss-chart-donut-label{font:500 10px var(--ss-font);fill:var(--ss-muted)}
+body.ss-workspace .ss-chart-legend{list-style:none;margin:0;padding:0;display:grid;align-content:start;gap:0;min-width:180px;flex:1}
+body.ss-workspace .ss-chart-legend li{display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:10px;margin:0;padding:9px 0;border-bottom:1px solid var(--ss-line-2);font-size:13px;color:var(--ss-ink-2);transition:opacity .15s}
+body.ss-workspace .ss-chart-legend li:last-child{border-bottom:0}
+body.ss-workspace .ss-chart-donut.is-hovering .ss-chart-legend li:not(.is-active){opacity:.45}
+body.ss-workspace .ss-chart-legend strong{font-weight:650;color:var(--ss-ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+body.ss-workspace .ss-chart-legend small{min-width:30px;padding:1px 7px;border-radius:999px;background:#f2f4f7;color:var(--ss-muted);font-size:11px;font-weight:600;line-height:1.6;text-align:center;font-variant-numeric:tabular-nums;white-space:nowrap}
+body.ss-workspace .ss-chart-empty{color:var(--ss-faint);font-size:13px;margin:8px 0}
+/* The 100 % bar (payment mix) */
+body.ss-workspace .ss-chart-stack{display:flex;flex-direction:column;gap:14px}
+body.ss-workspace .ss-chart-stack-total{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+body.ss-workspace .ss-chart-stack-total span{color:var(--ss-muted);font-size:12px;font-weight:550}
+body.ss-workspace .ss-chart-stack-total strong{color:var(--ss-ink);font-size:24px;line-height:1.15;font-weight:650;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+body.ss-workspace .ss-chart-stack-bar{display:flex;height:12px;gap:3px}
+body.ss-workspace .ss-chart-stack-seg{display:block;height:100%;min-width:4px;border-radius:3px;background:var(--c,var(--ss-s0));transform-origin:0 50%;animation:ss-chart-grow .7s cubic-bezier(.2,.8,.2,1) both}
+body.ss-workspace .ss-chart-stack-seg:first-child{border-top-left-radius:999px;border-bottom-left-radius:999px}
+body.ss-workspace .ss-chart-stack-seg:last-child{border-top-right-radius:999px;border-bottom-right-radius:999px}
+body.ss-workspace #ss-app .ss-chart-stack-legend{min-width:0;width:auto;flex:none}
+/* Figure-card trend */
+body.ss-workspace .ss-spark{display:block;width:100%;height:34px;overflow:visible}
+body.ss-workspace .ss-spark-area{animation:ss-chart-fade .7s ease-out both}
+@keyframes ss-chart-rise{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes ss-chart-grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes ss-chart-fade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){body.ss-workspace :is(.ss-chart-col,.ss-chart-bar,.ss-chart-stack-seg,.ss-chart-donut-seg,.ss-chart-area,.ss-spark-area){animation:none}}
+body.ss-workspace .ss-delta{display:inline-flex;align-items:center;gap:2px;padding:1px 7px;border-radius:999px;font-size:11px;font-weight:650;background:#f2f4f7;color:#475467}
+body.ss-workspace .ss-delta[data-tone=good]{background:var(--ss-ok-bg);color:var(--ss-ok)}
+body.ss-workspace .ss-delta[data-tone=bad]{background:var(--ss-bad-bg);color:var(--ss-bad)}
+
+/* ---- Shared page pieces: eyebrow, segmented control, figure card, mini figures, lists ------------------------------------------ */
+body.ss-workspace .ss-eyebrow{display:block;margin:0 0 4px;color:var(--ss-faint);font-size:11px;font-weight:650;letter-spacing:.08em;text-transform:uppercase}
+body.ss-workspace .ss-segment{display:inline-flex;padding:3px;gap:2px;background:#f2f4f7;border:1px solid var(--ss-line);border-radius:10px}
+body.ss-workspace .ss-segment .ss-button{min-height:30px;padding:0 12px;border:0;background:transparent;box-shadow:none;color:var(--ss-muted);font-weight:600}
+body.ss-workspace .ss-segment .ss-button[aria-pressed=true]{background:var(--ss-paper);color:var(--ss-ink);box-shadow:var(--ss-shadow-sm)}
+body.ss-workspace .ss-stat{display:flex;flex-direction:column;gap:6px;min-width:0;padding:18px 20px 14px;background:var(--ss-paper);border:1px solid var(--ss-line);border-radius:var(--ss-radius);box-shadow:var(--ss-shadow-xs);color:inherit;text-decoration:none!important;transition:box-shadow .15s,border-color .15s,transform .15s}
+body.ss-workspace a.ss-stat:hover{border-color:var(--ss-soft-2);box-shadow:var(--ss-shadow-md);transform:translateY(-1px)}
+body.ss-workspace .ss-stat-label{color:var(--ss-muted);font-size:13px;font-weight:550}
+body.ss-workspace .ss-stat-value{color:var(--ss-ink);font-size:26px;line-height:1.15;font-weight:650;letter-spacing:-.02em;font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body.ss-workspace .ss-stat-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-height:20px}
+body.ss-workspace .ss-stat-meta small{color:var(--ss-faint);font-size:12px}
+body.ss-workspace .ss-stat .ss-spark{margin-top:4px}
+body.ss-workspace .ss-mini-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+body.ss-workspace .ss-mini{display:flex;flex-direction:column;gap:4px;min-width:0;padding:12px 14px;border:1px solid var(--ss-line-2);border-radius:10px;background:var(--ss-hover);color:inherit;text-decoration:none!important;transition:background .12s,border-color .12s}
+body.ss-workspace a.ss-mini:hover{background:var(--ss-paper);border-color:var(--ss-soft-2)}
+body.ss-workspace .ss-mini span{color:var(--ss-muted);font-size:12px;line-height:1.35}
+body.ss-workspace .ss-mini strong{color:var(--ss-ink);font-size:18px;font-weight:650;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+body.ss-workspace .ss-mini.is-warn{background:var(--ss-warn-bg);border-color:var(--ss-warn-line)}body.ss-workspace .ss-mini.is-warn strong{color:var(--ss-warn)}
+body.ss-workspace .ss-mini.is-bad{background:var(--ss-bad-bg);border-color:var(--ss-bad-line)}body.ss-workspace .ss-mini.is-bad strong{color:var(--ss-bad)}
+body.ss-workspace .ss-mini.is-ok{background:var(--ss-ok-bg);border-color:var(--ss-ok-line)}body.ss-workspace .ss-mini.is-ok strong{color:var(--ss-ok)}
+body.ss-workspace .ss-mini.is-info{background:var(--ss-info-bg);border-color:var(--ss-info-line)}body.ss-workspace .ss-mini.is-info strong{color:var(--ss-info)}
+body.ss-workspace .ss-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin:0 0 16px}
+body.ss-workspace .ss-card-head h2{margin:0!important;font-size:16px!important;font-weight:650!important}
+body.ss-workspace .ss-card-foot{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;padding-top:12px;border-top:1px solid var(--ss-line-2);color:var(--ss-muted);font-size:12px}
+body.ss-workspace .ss-card-note{margin:12px 0 0;color:var(--ss-muted);font-size:12px;line-height:1.55}
+body.ss-workspace .ss-chart-data{margin-top:10px;font-size:12px}
+body.ss-workspace .ss-chart-data summary{cursor:pointer;color:var(--ss-muted)}
+body.ss-workspace .ss-worklist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+body.ss-workspace .ss-worklist a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border:1px solid var(--ss-line-2);border-radius:10px;background:var(--ss-paper);color:inherit;text-decoration:none!important;transition:border-color .12s,background .12s}
+body.ss-workspace .ss-worklist a:hover{border-color:var(--ss-soft-2);background:#fcfcff}
+body.ss-workspace .ss-worklist a[data-tone=attention]{border-left:3px solid var(--ss-warn)}
+body.ss-workspace .ss-worklist a>span{display:flex;flex-direction:column;gap:2px;min-width:0}
+body.ss-workspace .ss-worklist strong{font-weight:600;color:var(--ss-ink);font-size:14px}
+body.ss-workspace .ss-worklist small{color:var(--ss-muted);font-size:12px;line-height:1.45}
+body.ss-workspace .ss-worklist .ss-badge{font-size:13px;line-height:24px;min-width:26px}
+body.ss-workspace .ss-worklist-ok{color:var(--ss-ok);font-weight:700}
+body.ss-workspace .ss-feed{list-style:none;margin:0;padding:0}
+body.ss-workspace .ss-feed li{position:relative;display:flex;gap:12px;padding:0 0 14px 0}
+body.ss-workspace .ss-feed li>i{flex:none;width:9px;height:9px;margin-top:6px;border-radius:50%;background:var(--ss-accent);box-shadow:0 0 0 4px var(--ss-soft)}
+body.ss-workspace .ss-feed li:not(:last-child)::before{content:"";position:absolute;left:4px;top:18px;bottom:0;width:1px;background:var(--ss-line)}
+body.ss-workspace .ss-feed strong{display:block;font-weight:600;font-size:13px;color:var(--ss-ink)}
+body.ss-workspace .ss-feed small{color:var(--ss-muted);font-size:12px}
+body.ss-workspace .ss-home-pipeline{list-style:none;margin:0 0 14px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+body.ss-workspace .ss-home-pipeline a{position:relative;display:flex;flex-direction:column;gap:2px;padding:14px;border-radius:10px;border:1px solid var(--ss-line);background:var(--ss-paper);color:inherit;text-decoration:none!important;transition:border-color .12s,box-shadow .12s}
+body.ss-workspace .ss-home-pipeline a:hover{border-color:var(--ss-soft-2);box-shadow:var(--ss-shadow-sm)}
+body.ss-workspace .ss-home-pipeline strong{font-size:24px;font-weight:650;line-height:1.1;color:var(--ss-ink);font-variant-numeric:tabular-nums}
+body.ss-workspace .ss-home-pipeline span{color:var(--ss-muted);font-size:12px}
+body.ss-workspace .ss-home-pipeline a::before{content:"";position:absolute;left:14px;right:14px;top:0;height:3px;border-radius:0 0 3px 3px;background:var(--ss-line)}
+body.ss-workspace .ss-home-pipeline a[data-stage=new]::before{background:var(--ss-s4)}
+body.ss-workspace .ss-home-pipeline a[data-stage=preparing]::before{background:var(--ss-s2)}
+body.ss-workspace .ss-home-pipeline a[data-stage=ready]::before{background:var(--ss-s5)}
+body.ss-workspace .ss-home-pipeline a[data-stage=dispatched]::before{background:var(--ss-s0)}
+
+/* ---- Home -------------------------------------------------------------------------------------------------------------- */
+body.ss-workspace .ss-home{display:flex;flex-direction:column;gap:20px;max-width:1440px}
+body.ss-workspace .ss-home-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap}
+body.ss-workspace .ss-home-head h1{margin:0 0 6px!important}
+body.ss-workspace .ss-home-summary{margin:0;color:var(--ss-muted);font-size:14px}
+body.ss-workspace .ss-home-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+body.ss-workspace .ss-home-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+body.ss-workspace .ss-home-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+body.ss-workspace .ss-home-card{grid-column:span 6;min-width:0;padding:20px 22px;background:var(--ss-paper);border:1px solid var(--ss-line);border-radius:var(--ss-radius);box-shadow:var(--ss-shadow-xs)}
+body.ss-workspace .ss-home-card.span-4{grid-column:span 4}
+body.ss-workspace .ss-home-card.span-8{grid-column:span 8}
+body.ss-workspace .ss-home-card.span-12{grid-column:span 12}
+body.ss-workspace .ss-home-loading{margin:8px 0;color:var(--ss-faint);font-size:13px}
+body.ss-workspace .ss-home-definitions{color:var(--ss-muted);font-size:13px}
+body.ss-workspace .ss-home-definitions summary{cursor:pointer}
+body.ss-workspace .ss-product-thumb{flex:none;width:40px;height:40px;border-radius:6px;object-fit:cover;background:var(--ss-hover);border:1px solid var(--ss-line-2)}
+body.ss-workspace .ss-restock-product{display:flex;align-items:center;gap:10px;min-width:160px;color:inherit;text-decoration:none}
+body.ss-workspace .ss-restock-product>span:last-child{display:flex;flex-direction:column;gap:2px;min-width:0}
+body.ss-workspace .ss-restock-product small{color:var(--ss-muted)}
+body.ss-workspace .ss-restock-out{color:#b42318}
+@media (max-width:1180px){
+ body.ss-workspace .ss-home-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body.ss-workspace :is(.ss-home-card,.ss-home-card.span-4){grid-column:span 6}
+ body.ss-workspace .ss-home-card.span-12{grid-column:span 12}
+ body.ss-workspace .ss-home-card.span-8{grid-column:span 12}
+}
+@media (max-width:782px){
+ body.ss-workspace .ss-home-kpis{grid-template-columns:1fr 1fr;gap:10px}
+ body.ss-workspace :is(.ss-home-card,.ss-home-card.span-4,.ss-home-card.span-8,.ss-home-card.span-12){grid-column:span 12;padding:16px}
+ body.ss-workspace .ss-stat{padding:14px}
+ body.ss-workspace .ss-stat-value{font-size:20px}
+ body.ss-workspace .ss-home-pipeline{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* ---- Empty state ---- */
+body.ss-workspace .ss-empty-state{display:flex;flex-direction:column;align-items:center;gap:8px;padding:36px 20px;text-align:center;border:1px dashed var(--ss-line);border-radius:var(--ss-radius);background:var(--ss-paper)}
+body.ss-workspace .ss-empty-state .dashicons{width:44px;height:44px;font-size:24px;line-height:44px;border-radius:12px;background:var(--ss-soft);color:var(--ss-accent)}
+body.ss-workspace .ss-empty-state h3{margin:6px 0 0!important;font-size:16px!important}
+body.ss-workspace .ss-empty-state p{margin:0;max-width:460px;color:var(--ss-muted);font-size:13px}
+
+/* ---- Order desk (0.62 C4) ------------------------------------------------------------------------------------------------ */
+body.ss-workspace .ss-qty-head{display:flex;align-items:stretch;gap:14px;margin:0 0 12px}
+body.ss-workspace .ss-qty-badge{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:92px;padding:10px 14px;border-radius:14px;background:var(--ss-soft);border:1px solid var(--ss-soft-2);color:var(--ss-accent-2)}
+body.ss-workspace .ss-qty-badge strong{font-size:34px;line-height:1;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+body.ss-workspace .ss-qty-badge span{margin-top:4px;font-size:12px;font-weight:600;color:var(--ss-accent)}
+body.ss-workspace .ss-qty-input{flex:1;display:flex;align-items:flex-end;gap:8px;min-width:0}
+body.ss-workspace .ss-qty-input .ss-field{flex:1;margin:0}
+body.ss-workspace .ss-qty-input .ss-field input{font-size:20px;font-weight:650;min-height:46px}
+body.ss-workspace .ss-qty-input>.ss-button{flex:none;min-height:46px;padding:0 16px;border:1px solid var(--ss-line);border-radius:10px;background:var(--ss-paper);color:var(--ss-ink);font-weight:600;white-space:nowrap}
+body.ss-workspace .ss-qty-input>.ss-button:hover{border-color:var(--ss-soft-2);background:var(--ss-soft);color:var(--ss-accent-2)}
+body.ss-workspace .ss-wizard>form>.ss-actions:last-child>button:first-child{order:1;margin-right:auto}
+body.ss-workspace .ss-qty-pill{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:24px;padding:0 8px;border-radius:999px;background:var(--ss-soft);color:var(--ss-accent-2);font-size:12px;font-weight:700;font-variant-numeric:tabular-nums}
+body.ss-workspace .ss-form-grid>:is(.ss-ship-summary,.ss-ship-help,.ss-check-strong){grid-column:1/-1}
+body.ss-workspace .ss-ship-summary{padding:12px 14px;border:1px solid var(--ss-line);border-radius:10px;background:var(--ss-hover)}
+body.ss-workspace .ss-ship-summary>strong{display:block;margin:0 0 8px;font-size:13px;color:var(--ss-ink)}
+body.ss-workspace .ss-ship-lines{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+body.ss-workspace .ss-ship-lines li{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--ss-ink-2)}
+body.ss-workspace .ss-ship-help{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0;font-size:12px;color:var(--ss-muted)}
+body.ss-workspace .ss-check-strong{padding:14px 16px;border:1.5px solid #c7d2fe;background:var(--ss-soft);font-weight:600;color:var(--ss-ink)}
+body.ss-workspace .ss-check-strong:has(input:checked){border-color:var(--ss-ok-line);background:var(--ss-ok-bg)}
+
+/* The order detail: section cards; the side column (customer, delivery, payment) stays in view while the details scroll. */
+body.ss-workspace .ss-unified-detail .ss-order-columns{gap:18px}
+body.ss-workspace .ss-unified-detail :is(.ss-order-main,.ss-order-side)>.ss-order-section{background:var(--ss-paper);border:1px solid var(--ss-line);border-radius:var(--ss-radius);box-shadow:var(--ss-shadow-xs);padding:18px 20px;margin:0 0 16px;border-bottom:1px solid var(--ss-line)}
+body.ss-workspace .ss-unified-detail .ss-order-section>.ss-section{margin:0 0 12px}
+body.ss-workspace .ss-unified-detail .ss-order-section>.ss-section h2{font-size:15px!important;font-weight:650!important}
+body.ss-workspace .ss-unified-detail .ss-order-section .ss-note{background:transparent;border:0;padding:0;margin:8px 0;color:var(--ss-muted);font-size:12px}
+body.ss-workspace .ss-unified-detail .ss-order-section[hidden]{display:none}
+body.ss-workspace .ss-order-jumps .ss-button{min-height:32px;border-radius:999px;font-weight:550}
+body.ss-workspace .ss-order-next{border:1px solid var(--ss-soft-2);background:linear-gradient(180deg,#fff,var(--ss-soft));border-radius:var(--ss-radius)}
+body.ss-workspace .ss-connection-boundary ul{margin:6px 0 8px 18px;list-style:disc}
+
+/* ---- One type family (0.62): the older screens' serif headings (Georgia, some behind #ss-app) use the premium font ---- */
+body.ss-workspace #ss-app :is(.ss-order-page-heading,.ss-product-page-heading,.ss-customer-page-heading) h1,
+body.ss-workspace #ss-app .ss-payment-link-card h3,
+body.ss-workspace :is(.ss-campaign-head h3,.ss-feed-address h3,.ss-google-heading h2,.ss-guide-setup-head h2,.ss-guide-answers h2,.ss-owner-alerts>h1,.ss-owner-card h2,.ss-today-welcome h2,.ss-first-run-card strong,.ss-engine-rpsw .rpsw-help-hero h1,.ss-engine-scwc .scwc-tree-title,.ss-engine-qg .qg-card-head h2,.ss-avatar){font-family:var(--ss-font)!important;letter-spacing:-.02em}
+
+/* ---- Codex's 0.62 screens in the same language: tabs, cards, steps and spacing ---------------------------------------- */
+/* Customer centre (On account / B2B centre): a segmented control; the chosen group is outlined. */
+body.ss-workspace .ss-b2b-tabs{display:inline-flex;flex-wrap:wrap;gap:2px;padding:3px;margin:0 0 18px;border:1px solid var(--ss-line);border-radius:10px;background:#f2f4f7}
+body.ss-workspace .ss-b2b-tabs>.ss-button{min-height:34px;padding:0 14px;border:0;border-radius:8px;background:none;box-shadow:none;color:var(--ss-muted);font-weight:600}
+body.ss-workspace .ss-b2b-tabs>.ss-button:hover{color:var(--ss-ink);background:rgba(255,255,255,.6)}
+body.ss-workspace .ss-b2b-tabs>.ss-button[aria-selected=true]{background:var(--ss-paper);color:var(--ss-ink);box-shadow:var(--ss-shadow-sm)}
+body.ss-workspace .ss-b2b-groups>.ss-button{min-height:64px;justify-content:flex-start;text-align:left;padding:12px 16px;border-radius:12px;background:var(--ss-paper);color:var(--ss-ink);font-weight:600;white-space:normal}
+body.ss-workspace .ss-b2b-groups>.ss-button:hover{border-color:var(--ss-soft-2);background:var(--ss-soft)}
+body.ss-workspace .ss-b2b-groups>.ss-button.primary{background:var(--ss-soft);border-color:var(--ss-accent);color:var(--ss-accent-2);box-shadow:none}
+/* Campaign wizard: its steps are buttons; shown as one quiet row with the current step underlined. */
+body.ss-workspace .ss-campaign-wizard .ss-steps{display:flex;flex-wrap:nowrap;gap:4px;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;margin:6px 0 18px;padding:0;border-bottom:1px solid var(--ss-line)}
+body.ss-workspace .ss-campaign-wizard .ss-steps li{flex:1 1 0;min-width:96px;margin:0;padding:0;border:0;align-items:stretch}
+body.ss-workspace .ss-campaign-wizard .ss-steps li>.ss-button{display:block;width:100%;min-height:0;margin:0;padding:10px 6px;border:0;border-bottom:2px solid transparent;border-radius:0;background:none;box-shadow:none;color:var(--ss-muted);font-size:12.5px;font-weight:600;line-height:1.35;text-align:left;white-space:normal}
+body.ss-workspace .ss-campaign-wizard .ss-steps li>.ss-button:hover{color:var(--ss-ink);background:none}
+body.ss-workspace .ss-campaign-wizard .ss-steps li[aria-current=step]>.ss-button{color:var(--ss-accent-2);border-bottom-color:var(--ss-accent)}
+body.ss-workspace .ss-campaign-scenario-grid>.ss-button,body.ss-workspace .ss-gallery-cards>.ss-button{min-height:56px;justify-content:flex-start;text-align:left;padding:14px 16px;border-radius:12px;white-space:normal;font-weight:600}
+body.ss-workspace .ss-campaign-scenario-grid>.ss-button:hover,body.ss-workspace .ss-gallery-cards>.ss-button:hover{border-color:var(--ss-accent);background:var(--ss-soft);color:var(--ss-accent-2)}
+/* Web carts: room between the figures, the actions, the notes, the filter and the cards; the status legend is quiet. */
+body.ss-workspace .ss-segment+div[aria-live]{margin-top:16px}
+body.ss-workspace .ss-segment+div[aria-live]>*+*{margin-top:14px}
+body.ss-workspace .ss-segment+div[aria-live]>small{display:block;margin-top:6px;color:var(--ss-muted);font-size:12px}
+
+/* ---- Today (counter.css keeps the 0.4x ledger palette): the premium palette, radius and type ----------------------- */
+body.ss-workspace .ss-counter{color:var(--ss-ink)}
+body.ss-workspace .ss-counter :is(.ss-counter-receipt-head h2,.ss-counter-receipt-section strong,.ss-counter-receipt-items h3,.ss-counter-amounts strong,.ss-counter-states small,.ss-counter-empty-detail strong){font-family:var(--ss-font)!important;letter-spacing:-.01em}
+body.ss-workspace .ss-counter .ss-counter-receipt-head h2{font-size:28px!important;font-weight:700!important;color:var(--ss-ink)!important}
+body.ss-workspace .ss-counter .ss-counter-receipt-section strong{font-size:16px;font-weight:650;color:var(--ss-ink)}
+body.ss-workspace .ss-counter .ss-counter-receipt-items h3{font-size:16px!important;font-weight:650}
+body.ss-workspace .ss-counter .ss-counter-amounts{color:var(--ss-ink)}
+body.ss-workspace .ss-counter .ss-counter-amounts strong{font-size:18px}
+body.ss-workspace .ss-counter .ss-counter-states small{color:var(--ss-muted)}
+body.ss-workspace .ss-counter-tabs button{color:var(--ss-ink-2)}
+body.ss-workspace .ss-counter-tabs button[aria-selected=true]{border-bottom-color:var(--ss-accent);color:var(--ss-accent-2)}
+body.ss-workspace .ss-counter-table button{color:var(--ss-ink);border-top-color:var(--ss-line-2)}
+body.ss-workspace .ss-counter-table button:hover{background:var(--ss-hover)}
+body.ss-workspace .ss-counter-table button[aria-pressed=true]{background:var(--ss-soft);box-shadow:inset 3px 0 var(--ss-accent)}
+html[dir=rtl] body.ss-workspace .ss-counter-table button[aria-pressed=true]{box-shadow:inset -3px 0 var(--ss-accent)}
+body.ss-workspace :is(.ss-counter-status [data-good=false],.ss-counter-status [data-stage=new],.ss-counter-states strong[data-good=false]){color:var(--ss-warn)}
+body.ss-workspace .ss-counter-list-tools select{color:var(--ss-ink)!important;border-bottom-color:var(--ss-line)!important}
+body.ss-workspace .ss-counter-new{color:var(--ss-ink)!important}
+body.ss-workspace .ss-counter-new span{background:var(--ss-accent)}
+body.ss-workspace .ss-counter-detail{background:var(--ss-paper);border:1px solid var(--ss-line);border-top:3px solid var(--ss-accent);border-radius:var(--ss-radius-lg);box-shadow:var(--ss-shadow-md)}
+body.ss-workspace .ss-counter-action{background:var(--ss-accent);border-radius:10px;font-size:15px;box-shadow:var(--ss-shadow-xs)}
+body.ss-workspace .ss-counter-action:hover,body.ss-workspace .ss-counter-action:focus-visible{background:var(--ss-accent-2)}
+
+/* ---- Sweep fixes (0.62, all main screens in Turkish at 1440 px) ------------------------------------------------------- */
+/* Smart category templates (Codex X4): cards with the title above its description, left-aligned. */
+body.ss-workspace .ss-category-presets>.ss-button{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:4px;height:auto;min-height:96px;padding:16px 18px;border-radius:12px;background:var(--ss-paper);color:var(--ss-ink);text-align:left;white-space:normal}
+body.ss-workspace .ss-category-presets>.ss-button:hover{border-color:var(--ss-accent);background:var(--ss-soft)}
+body.ss-workspace .ss-category-presets>.ss-button strong{font-size:14.5px;font-weight:650;color:var(--ss-ink)}
+body.ss-workspace .ss-category-presets>.ss-button p{margin:0;color:var(--ss-muted);font-size:12.5px;font-weight:400;line-height:1.45}
+/* A page heading's own buttons keep their label on one line (a long description squeezed "New quota" into two). */
+body.ss-workspace .ss-page-heading>:is(.ss-button,.ss-actions){flex-shrink:0}
+body.ss-workspace .ss-page-heading>.ss-button{white-space:nowrap}
+/* The guide's "Start here →" and the bell's count: the premium accent and the alert red instead of the old brown-orange. */
+body.ss-workspace .ss-card>span{color:var(--ss-accent)}
+body.ss-workspace .ss-owner-bell-count{background:var(--ss-bad)}
+/* The included tools' own review requests and plugin footers ("Rate this plugin"): StoreRuler is the product here. */
+body.ss-workspace :is(.rpsw-review-notice,.scwc-review-notice,.stwc-review-notice,.pd-review-notice,.qg-review-notice,.qvp-review,.qvp-foot a[href*="/reviews/"]){display:none!important}
+
+/* ---- Mega menu tabs (0.62, owner): daily work | the area's other tools, open; every panel scrolls inside the window ---- */
+body.ss-workspace .ss-mega-panel [role=tabpanel][hidden]{display:none!important}
+body.ss-workspace .ss-mega-tabs{display:inline-flex;flex-wrap:wrap;gap:2px;padding:3px;margin:12px 0 2px;border:1px solid var(--ss-line);border-radius:10px;background:#f2f4f7}
+body.ss-workspace .ss-mega-tab{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 12px;border:0;border-radius:8px;background:none;box-shadow:none;color:var(--ss-muted);font:600 12.5px/1.2 var(--ss-font);cursor:pointer}
+body.ss-workspace .ss-mega-tab:hover{color:var(--ss-ink)}
+body.ss-workspace .ss-mega-tab[aria-selected=true]{background:var(--ss-paper);color:var(--ss-ink);box-shadow:var(--ss-shadow-sm)}
+body.ss-workspace .ss-mega-tab:focus-visible{outline:2px solid var(--ss-accent);outline-offset:1px}
+body.ss-workspace .ss-mega-tab span{min-width:18px;padding:1px 6px;border-radius:999px;background:var(--ss-soft);color:var(--ss-accent-2);font-size:11px;text-align:center;font-variant-numeric:tabular-nums}
+body.ss-workspace .ss-mega-all-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 16px;padding:12px 0 16px}
+body.ss-workspace .ss-mega-group:not([data-area=sales]) .ss-mega-all-links{grid-template-columns:repeat(2,minmax(0,1fr))}
+body.ss-workspace .ss-mega-all-links .ss-mega-link{padding:9px 8px;border-bottom:1px solid var(--ss-line-2)}
+body.ss-workspace .ss-mega-all-links .ss-mega-link strong{font-size:14px}
+@media (min-width:1121px){
+ body.ss-workspace .ss-mega-group .ss-mega-panel,body.ss-workspace .ss-mega-group[data-area=sales] .ss-mega-panel{max-height:calc(100vh - 80px);overflow-y:auto;overscroll-behavior:contain}
+ body.ss-workspace .ss-mega-group[data-area=sales] .ss-mega-panel{display:block;padding:16px 22px 0}
+ body.ss-workspace .ss-mega-group[data-area=sales] .ss-mega-columns{padding:14px 0 18px}
+ body.ss-workspace .ss-mega-group .ss-mega-foot,body.ss-workspace .ss-mega-group[data-area=sales] .ss-mega-foot{position:sticky;bottom:0;margin:0 -22px;padding:11px 22px;border:0;border-top:1px solid var(--ss-line);background:var(--ss-hover)}
+ body.ss-workspace .ss-mega-group[data-area=sales] .ss-mega-foot a{font-size:12px}
+}
+body.ss-workspace .ss-mega-link[aria-current=page]{background:var(--ss-soft);box-shadow:inset 3px 0 var(--ss-accent);border-radius:8px}
+@media (max-width:1120px){
+ body.ss-workspace .ss-mega-group .ss-mega-all-links,body.ss-workspace .ss-mega-group:not([data-area=sales]) .ss-mega-all-links{grid-template-columns:1fr}
+ body.ss-workspace .ss-global-nav{background:var(--ss-top)}
+ body.ss-workspace .ss-global-nav>.ss-top-today[aria-current=page],body.ss-workspace .ss-mega-group>summary[data-current=true]{border-left-color:var(--ss-accent);background:var(--ss-top-2)}
+}
+
+/* ---- Order desk polish (0.62.1, owner: "sipariş masasını cilala"). #ss-app beats the 0.4x order-desk.css rules. ---------- */
+/* List: denser rows, the order number reads as a link, a quiet channel chip, a compact next-task button. */
+body.ss-workspace #ss-app .ss-order-list .ss-table th{padding:10px 14px;font-size:11px;font-weight:650;letter-spacing:.05em;text-transform:uppercase;color:var(--ss-muted);background:var(--ss-hover)}
+body.ss-workspace #ss-app .ss-order-list .ss-table td{padding:12px 14px;vertical-align:middle;font-size:13px;line-height:1.45}
+body.ss-workspace #ss-app .ss-order-list .ss-table tbody tr{transition:background .12s}
+body.ss-workspace #ss-app .ss-order-list .ss-table tbody tr:hover{background:#fafaff}
+body.ss-workspace #ss-app .ss-order-list .ss-table td strong{font-weight:650;color:var(--ss-ink)}
+body.ss-workspace #ss-app .ss-order-list .ss-table td small{color:var(--ss-muted);font-size:12px}
+body.ss-workspace #ss-app .ss-order-open{min-height:0;padding:0;border:0;background:none;box-shadow:none;color:var(--ss-accent-2);font-size:14px;font-weight:700}
+body.ss-workspace #ss-app .ss-order-open:hover{background:none;text-decoration:underline;text-underline-offset:3px}
+body.ss-workspace #ss-app .ss-channel-label{display:inline-block;margin-top:5px;padding:1px 8px;border-radius:999px;background:#f2f4f7;color:var(--ss-ink-2);font-size:11px;font-weight:600}
+body.ss-workspace #ss-app .ss-row-actions{gap:2px}
+body.ss-workspace #ss-app .ss-row-actions .ss-button:not(.ss-quiet){min-height:32px;padding:0 12px;border-radius:8px;font-size:12.5px;font-weight:600}
+body.ss-workspace #ss-app .ss-row-actions .ss-button.ss-quiet{min-height:0;padding:2px 4px;font-size:12px;color:var(--ss-muted)}
+body.ss-workspace #ss-app .ss-row-actions .ss-button.ss-quiet:hover{color:var(--ss-accent-2);background:none}
+
+/* Detail header and the stage bar: connected steps, the finished ones filled, the current one ringed in the accent. */
+body.ss-workspace #ss-app .ss-unified-detail{padding:24px 26px;border:1px solid var(--ss-line);border-radius:var(--ss-radius-lg);box-shadow:var(--ss-shadow-sm)}
+body.ss-workspace #ss-app .ss-unified-detail .ss-detail-top h2{margin:8px 0 2px;font-size:26px;letter-spacing:-.02em}
+body.ss-workspace #ss-app .ss-order-progress{gap:0;margin:18px 0 0;padding:18px 0 16px;border-block:1px solid var(--ss-line-2)}
+body.ss-workspace #ss-app .ss-order-progress li{position:relative;flex:1;flex-direction:column;justify-content:flex-start;gap:7px;text-align:center;font-size:12px;font-weight:600;color:var(--ss-muted)}
+body.ss-workspace #ss-app .ss-order-progress li::before{content:"";position:absolute;top:13px;inset-inline-end:50%;width:100%;height:2px;background:var(--ss-line)}
+body.ss-workspace #ss-app .ss-order-progress li:first-child::before{display:none}
+body.ss-workspace #ss-app .ss-order-progress li:is([data-done=true],[aria-current=step])::before{background:var(--ss-accent)}
+body.ss-workspace #ss-app .ss-order-progress li>span{position:relative;z-index:1;width:28px;height:28px;border:2px solid var(--ss-line);background:var(--ss-paper);color:var(--ss-muted);font-size:12px;font-weight:700}
+body.ss-workspace #ss-app .ss-order-progress li[data-done=true]>span{border-color:var(--ss-accent);background:var(--ss-accent);color:#fff}
+body.ss-workspace #ss-app .ss-order-progress li[aria-current=step]{color:var(--ss-ink)}
+body.ss-workspace #ss-app .ss-order-progress li[aria-current=step]>span{border-color:var(--ss-accent);background:var(--ss-paper);color:var(--ss-accent-2);box-shadow:0 0 0 4px var(--ss-soft)}
+
+/* The next task: one clear callout in the accent, its button on the right. */
+body.ss-workspace #ss-app .ss-order-next{margin-top:18px;padding:16px 18px;border:1px solid var(--ss-soft-2);border-inline-start:4px solid var(--ss-accent);border-radius:12px;background:var(--ss-soft)}
+body.ss-workspace #ss-app .ss-order-next strong{font-size:15px;color:var(--ss-ink)}
+body.ss-workspace #ss-app .ss-order-next p{margin:4px 0 0;color:var(--ss-ink-2);font-size:13px;line-height:1.55}
+
+/* Section bar: a quiet segmented control; on a desktop it stays under the top bar while the details scroll. */
+body.ss-workspace #ss-app .ss-order-jumps{gap:2px;margin:18px 0;padding:4px;border:1px solid var(--ss-line);border-radius:12px;background:rgba(255,255,255,.94)}
+body.ss-workspace #ss-app .ss-order-jumps .ss-button{min-height:32px;padding:0 12px;border:0;border-radius:8px;background:none;box-shadow:none;color:var(--ss-ink-2);font-size:12.5px;font-weight:600}
+body.ss-workspace #ss-app .ss-order-jumps .ss-button:hover{background:var(--ss-hover);color:var(--ss-ink)}
+body.ss-workspace #ss-app .ss-order-jumps .ss-count{min-width:18px;padding:1px 6px;border-radius:999px;background:#f2f4f7;color:var(--ss-muted);font-size:11px;font-weight:700;text-align:center}
+@media (min-width:1001px){body.ss-workspace #ss-app .ss-order-jumps{position:sticky;top:76px;z-index:6;backdrop-filter:blur(6px)}}
+
+/* Products: a photo or a quiet placeholder, the three fulfilment steps as small state chips. */
+body.ss-workspace #ss-app .ss-order-product{align-items:center;gap:12px}
+body.ss-workspace #ss-app .ss-order-product img,body.ss-workspace #ss-app .ss-order-product-ph{flex:none;width:44px;height:44px;border-radius:10px;object-fit:cover;background:#f2f4f7;border:1px solid var(--ss-line)}
+body.ss-workspace #ss-app .ss-order-product strong{font-size:13.5px;font-weight:650;line-height:1.35}
+body.ss-workspace #ss-app .ss-line-progress{display:flex;flex-wrap:wrap;gap:4px;white-space:nowrap}
+body.ss-workspace #ss-app .ss-line-progress span{padding:2px 8px;border-radius:999px;border:1px solid var(--ss-line);background:var(--ss-paper);color:var(--ss-muted);font-size:11px;font-weight:600}
+body.ss-workspace #ss-app .ss-line-progress span[data-state=some]{border-color:var(--ss-warn-line);background:var(--ss-warn-bg);color:var(--ss-warn)}
+body.ss-workspace #ss-app .ss-line-progress span[data-state=done]{border-color:var(--ss-ok-line);background:var(--ss-ok-bg);color:var(--ss-ok)}
+
+/* The side column: cards in the page's own scroll (no second scrollbar), compact lines, small inline buttons. */
+body.ss-workspace #ss-app .ss-unified-detail .ss-order-side{position:static;max-height:none;overflow:visible;padding:0;border:0;background:none}
+body.ss-workspace #ss-app .ss-order-side p{margin:2px 0;line-height:1.5;color:var(--ss-ink-2);font-size:13px}
+body.ss-workspace #ss-app .ss-order-side .ss-order-section>strong{display:block;margin:0 0 2px;font-size:14px;font-weight:650;color:var(--ss-ink)}
+body.ss-workspace #ss-app .ss-order-side .ss-order-section>.ss-button{min-height:30px;margin-block:8px 0;margin-inline:0 6px;padding:0 10px;border-radius:8px;font-size:12px;font-weight:600}
+body.ss-workspace #ss-app .ss-order-side hr{margin:14px 0;border:0;border-top:1px solid var(--ss-line-2)}
+body.ss-workspace #ss-app .ss-order-side .ss-detail-more{margin-top:4px}
+/* Section cards keep their inner space (the 0.4x #ss-app rule set it to zero), the back link is in the accent, and a list
+   row shows the date and the channel on one line. */
+body.ss-workspace #ss-app .ss-unified-detail :is(.ss-order-main,.ss-order-side)>.ss-order-section{padding:18px 20px;margin:0 0 16px}
+body.ss-workspace #ss-app .ss-unified-detail .ss-detail-top .ss-button.ss-quiet{min-height:0;padding:2px 0;color:var(--ss-accent-2);font-weight:600}
+body.ss-workspace #ss-app .ss-order-list .ss-table td:nth-child(2)>div>small.ss-block{display:inline;margin:0;margin-inline-end:6px}
+body.ss-workspace #ss-app .ss-order-list .ss-table td:nth-child(2)>div>.ss-order-open{display:block;margin:0 0 3px}
+body.ss-workspace #ss-app .ss-order-list .ss-table td:nth-child(2) .ss-channel-label{margin-top:0}
+
+/* A review request at a happy moment on the home page (0.62.1): a calm card; the owner answers once. */
+body.ss-workspace .ss-review-ask{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 18px;padding:16px 18px;border:1px solid var(--ss-ok-line);border-radius:14px;background:linear-gradient(135deg,var(--ss-ok-bg),var(--ss-paper) 70%)}
+body.ss-workspace .ss-review-ask strong{display:block;font-size:15px;font-weight:650;color:var(--ss-ink)}
+body.ss-workspace .ss-review-ask p{margin:4px 0 0;color:var(--ss-ink-2);font-size:13px}
+body.ss-workspace .ss-review-ask .ss-actions{flex:none;display:flex;flex-wrap:wrap;gap:6px}
+body.ss-workspace #ss-app .ss-review-ask .ss-button.ss-quiet,body.ss-workspace .ss-review-ask .ss-button.ss-quiet{color:var(--ss-muted)}
+@media (max-width:782px){body.ss-workspace .ss-review-ask{flex-direction:column;align-items:stretch}}
+
+/* Order desk at narrower widths (0.62.1 review): photos and their placeholder hide together (<=1200 px); on a phone the stage
+   bar wraps two steps per row without connectors, list cards keep their compact cells and the checkbox's room, the detail
+   keeps its narrow padding, and the small links stay easy to tap. */
+@media (max-width:1200px){body.ss-workspace #ss-app .ss-order-product-ph{display:none}}
+@media (max-width:782px){
+ body.ss-workspace #ss-app .ss-row-actions .ss-button.ss-quiet,body.ss-workspace #ss-app .ss-unified-detail .ss-detail-top .ss-button.ss-quiet{display:inline-flex;align-items:center;min-height:32px}
+}
+@media (max-width:600px){
+ body.ss-workspace #ss-app .ss-order-progress{flex-wrap:wrap;gap:10px}
+ body.ss-workspace #ss-app .ss-order-progress li{flex:1 1 42%;flex-direction:row;justify-content:flex-start;text-align:start}
+ body.ss-workspace #ss-app .ss-order-progress li::before{display:none}
+ body.ss-workspace #ss-app .ss-unified-detail{padding:16px}
+ body.ss-workspace #ss-app .ss-order-list .ss-table td{padding:0}
+ body.ss-workspace #ss-app .ss-order-list .ss-table td:nth-child(2){padding-inline-end:28px}
+}
+
+/* Label services before one is connected (0.62.1): the order desk names them and links to Connections. */
+body.ss-workspace #ss-app .ss-label-services{display:grid;gap:6px;margin:0;padding:0;list-style:none;font-size:13px;color:var(--ss-ink-2,#4b5563)}
+body.ss-workspace #ss-app .ss-label-services strong{color:var(--ss-ink,#111827);font-weight:600}
+body.ss-workspace #ss-app .ss-label-box .ss-actions .ss-button{text-decoration:none}
+
+/* Web-cart lists (31 Oct 2026): counters, where the carts came from, then one compact row per cart; a two-column card on a phone. */
+body.ss-workspace .ss-mini-grid.ss-cart-kpis{grid-template-columns:repeat(4,minmax(0,1fr));margin:4px 0 14px}
+body.ss-workspace .ss-cart-toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;margin:12px 0}
+body.ss-workspace .ss-cart-sources{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+body.ss-workspace .ss-cart-sources-title{margin-right:2px;color:var(--ss-muted);font-size:12px;font-weight:600}
+body.ss-workspace .ss-cart-source{display:inline-flex;align-items:center;gap:6px;min-height:24px;padding:0 9px;border:1px solid var(--ss-line);border-radius:999px;background:var(--ss-paper);color:var(--ss-ink);font-size:12px;font-weight:600;line-height:1.2;white-space:nowrap}
+body.ss-workspace .ss-cart-source i{flex-shrink:0;width:8px;height:8px;border-radius:50%;background:var(--ss-src,#8a8577)}
+body.ss-workspace .ss-cart-source b{color:var(--ss-muted);font-weight:700;font-variant-numeric:tabular-nums}
+body.ss-workspace .ss-cart-source small{color:var(--ss-muted);font-weight:400}
+body.ss-workspace .ss-cart-source.is-unknown{border-style:dashed;color:var(--ss-muted)}
+body.ss-workspace .ss-cart-source.is-unknown i{box-sizing:border-box;border:1px solid currentColor;background:transparent}
+body.ss-workspace [data-source=direct]{--ss-src:#244b3a}
+body.ss-workspace [data-source=google]{--ss-src:#4285f4}
+body.ss-workspace [data-source=google_ads]{--ss-src:#f9ab00}
+body.ss-workspace [data-source=yandex]{--ss-src:#fc3f1d}
+body.ss-workspace [data-source=bing]{--ss-src:#008373}
+body.ss-workspace [data-source=instagram]{--ss-src:#d62976}
+body.ss-workspace [data-source=facebook]{--ss-src:#1877f2}
+body.ss-workspace [data-source=tiktok],body.ss-workspace [data-source=x]{--ss-src:#111827}
+body.ss-workspace [data-source=youtube]{--ss-src:#ff0000}
+body.ss-workspace [data-source=pinterest]{--ss-src:#e60023}
+body.ss-workspace [data-source=whatsapp]{--ss-src:#25d366}
+body.ss-workspace [data-source=email]{--ss-src:#7c3aed}
+body.ss-workspace .ss-cart-team-note{margin:0;color:var(--ss-muted);font-size:12px}
+body.ss-workspace .ss-cart-list{overflow:hidden;border:1px solid var(--ss-line);border-radius:10px;background:var(--ss-paper)}
+body.ss-workspace .ss-cart-row{display:grid;grid-template-columns:minmax(0,1fr) 150px 60px 120px 110px;gap:8px 14px;align-items:center;padding:12px 16px;border-top:1px solid var(--ss-line)}
+body.ss-workspace .ss-cart-row:first-child{border-top:0}
+body.ss-workspace .ss-cart-row-head{padding-block:9px;background:var(--ss-hover);color:var(--ss-muted);font-size:12px;font-weight:600}
+body.ss-workspace .ss-cart-row-head>span:nth-child(n+3),body.ss-workspace .ss-cart-count,body.ss-workspace .ss-cart-total,body.ss-workspace .ss-cart-row>.ss-cart-cell:nth-child(5){text-align:right}
+body.ss-workspace .ss-cart-total{color:var(--ss-ink);font-size:14px;font-variant-numeric:tabular-nums}
+body.ss-workspace .ss-cart-count{font-variant-numeric:tabular-nums}
+body.ss-workspace .ss-cart-who{display:flex;align-items:center;gap:12px;min-width:0}
+body.ss-workspace .ss-cart-thumbs{display:flex;flex-shrink:0}
+body.ss-workspace .ss-cart-thumbs>*{box-sizing:border-box;display:block;width:36px;height:36px;border:2px solid var(--ss-paper);border-radius:8px;background:var(--ss-soft);object-fit:cover}
+body.ss-workspace .ss-cart-thumbs>*+*{margin-left:-12px}
+body.ss-workspace .ss-cart-who-text{display:grid;gap:3px;min-width:0}
+body.ss-workspace .ss-cart-title{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-width:0}
+body.ss-workspace .ss-cart-title strong{font-size:14px;overflow-wrap:anywhere}
+body.ss-workspace .ss-cart-names{overflow:hidden;color:var(--ss-muted);font-size:12px;white-space:nowrap;text-overflow:ellipsis}
+body.ss-workspace .ss-cart-tag{display:inline-flex;align-items:center;min-height:20px;padding:0 7px;border-radius:999px;background:var(--ss-hover);color:var(--ss-muted);font-size:11px;font-weight:600}
+body.ss-workspace .ss-cart-tag.is-registered{background:var(--ss-info-bg);color:var(--ss-info)}
+body.ss-workspace .ss-cart-tag.is-team{background:var(--ss-warn-bg);color:var(--ss-warn)}
+body.ss-workspace .ss-cart-when{color:var(--ss-ink-2,var(--ss-muted));font-size:13px;white-space:nowrap}
+body.ss-workspace .ss-cart-extra{display:flex;flex-wrap:wrap;grid-column:1/-1;align-items:center;gap:8px 12px}
+body.ss-workspace .ss-cart-extra>.ss-note{margin:0}
+body.ss-workspace .ss-cart-extra>.ss-cart-contents{flex-basis:100%;margin-top:0}
+body.ss-workspace .ss-cart-off-list{margin:12px 0 16px;padding-left:20px;line-height:1.6}
+@media (max-width:782px){
+  body.ss-workspace .ss-mini-grid.ss-cart-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  body.ss-workspace .ss-cart-row-head{display:none}
+  body.ss-workspace .ss-cart-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+  body.ss-workspace .ss-cart-who{grid-column:1/-1}
+  body.ss-workspace .ss-cart-row>.ss-cart-cell{display:grid;gap:2px;justify-items:start;text-align:left!important}
+  body.ss-workspace .ss-cart-row>.ss-cart-cell::before{content:attr(data-label);color:var(--ss-muted);font-size:11px;font-weight:600}
+}
+
+/* Quick add asks the product kind first (0.62.2): two large choices, side by side on a wide screen. */
+body.ss-workspace .ss-kind-options{display:grid;grid-template-columns:1fr 1fr;gap:12px;grid-column:1/-1}
+body.ss-workspace .ss-kind-option{display:flex;gap:10px;align-items:flex-start;padding:14px 16px;border:1px solid var(--ss-line);border-radius:10px;background:#fff;cursor:pointer}
+body.ss-workspace .ss-kind-option:has(input:checked){border-color:var(--ss-accent);box-shadow:0 0 0 3px var(--ss-soft)}
+body.ss-workspace .ss-kind-option input{margin-top:3px}
+body.ss-workspace .ss-kind-body{display:grid;gap:4px}
+body.ss-workspace .ss-kind-body strong{font-size:15px;color:var(--ss-ink)}
+body.ss-workspace .ss-kind-body small{font-size:13px;line-height:1.45;color:var(--ss-ink-2)}
+@media (max-width:600px){body.ss-workspace .ss-kind-options{grid-template-columns:1fr}}
+
+/* An active cart opened (0.62.2): its full contents under the card. */
+body.ss-workspace .ss-cart-contents{margin-top:10px;padding-top:6px;border-top:1px solid var(--ss-line)}
+body.ss-workspace .ss-cart-contents>summary{display:flex;align-items:center;min-height:32px;color:var(--ss-accent);font-size:13px;font-weight:600;cursor:pointer}
+body.ss-workspace .ss-cart-items{display:grid;gap:8px;margin:8px 0;padding:0;list-style:none}
+body.ss-workspace .ss-cart-items li{display:grid;grid-template-columns:40px minmax(0,1fr) auto auto;gap:10px;align-items:center;font-size:13px}
+body.ss-workspace .ss-cart-items img,body.ss-workspace .ss-cart-ph{display:block;width:40px;height:40px;border-radius:6px;object-fit:cover;background:var(--ss-soft)}
+body.ss-workspace .ss-cart-item-name{display:grid;gap:2px;min-width:0;overflow-wrap:anywhere}
+body.ss-workspace .ss-cart-item-name small,body.ss-workspace .ss-cart-item-qty{color:var(--ss-ink-2)}
+@media (max-width:600px){body.ss-workspace .ss-cart-items li{grid-template-columns:40px minmax(0,1fr) auto}body.ss-workspace .ss-cart-item-qty{grid-column:2}}
+
+/* The search folds when the actual menu needs more room, including longer translated titles. */
+body.ss-workspace .ss-account-menu>summary{max-width:none;gap:0}
+body.ss-workspace .ss-account-menu>summary .ss-avatar{width:32px;height:32px;font:600 13px/1 Inter,system-ui,sans-serif}
+body.ss-workspace .ss-account-head{display:grid;gap:2px;margin:0 0 4px;padding:8px 10px 10px;border-bottom:1px solid var(--ss-line)}
+body.ss-workspace .ss-account-head strong{color:var(--ss-ink);font-size:13px;font-weight:600;overflow-wrap:anywhere}
+body.ss-workspace .ss-account-head small{color:var(--ss-ink-2);font-size:12px;overflow-wrap:anywhere}
+body.ss-workspace .ss-search-open{display:none}
+@media (min-width:1121px){
+ body.ss-workspace.ss-search-compact .ss-wordmark{margin-right:10px;font-size:26px}
+ body.ss-workspace.ss-search-compact .ss-global-nav>.ss-top-today,body.ss-workspace.ss-search-compact .ss-mega-group>summary{padding:0 6px;font-size:12px}
+ body.ss-workspace.ss-search-compact .ss-tools-shortcut{display:none}
+ body.ss-workspace.ss-search-compact .ss-top-utility{gap:8px;margin-left:8px}
+ body.ss-workspace.ss-search-compact .ss-top-search{flex:none;min-width:36px;max-width:none;margin-left:auto}
+ body.ss-workspace.ss-search-compact .ss-search-open{display:grid;place-items:center;width:36px;height:36px;padding:0;border:1px solid rgba(255,255,255,.12);border-radius:var(--ss-radius-sm);background:rgba(255,255,255,.07);color:#fff;cursor:pointer}
+ body.ss-workspace.ss-search-compact .ss-search-open .dashicons{width:18px;height:18px;font-size:18px}
+ body.ss-workspace.ss-search-compact .ss-top-search:not(.is-open) input[type=search]{position:absolute;visibility:hidden;width:0;pointer-events:none}
+ body.ss-workspace.ss-search-compact .ss-top-search.is-open .ss-search-open{position:relative;z-index:10002;border-color:transparent;background:transparent}
+ body.ss-workspace.ss-search-compact .ss-top-search.is-open input[type=search]{position:absolute;top:50%;right:0;width:min(380px,42vw);padding-right:44px!important;transform:translateY(-50%);z-index:10001;background:var(--ss-top-2,#1b2135)!important;box-shadow:0 0 0 6px var(--ss-top),0 10px 30px -10px rgba(11,16,32,.6)}
+ body.ss-workspace.ss-search-compact .ss-top-search-results{z-index:10002}
+}
+
+/* 0.62.5: settings in tabs; the print label button stands out; a short tool list inside the mega menu panel. */
+body.ss-workspace .ss-settings-tabs{display:flex;flex-wrap:nowrap;gap:4px;max-width:100%;margin:8px 0 22px;overflow-x:auto;scrollbar-width:thin}
+body.ss-workspace .ss-settings-tabs [role=tab]{flex:none;white-space:nowrap}
+body.ss-workspace .ss-settings-panel{display:grid;gap:22px;min-width:0}
+body.ss-workspace .ss-settings-panel[hidden]{display:none}
+body.ss-workspace #ss-app .ss-print-label{border-color:var(--ss-accent);color:var(--ss-accent);font-weight:600}
+body.ss-workspace #ss-app .ss-print-label::before{content:"\f193";margin-inline-end:6px;font:normal 16px/1 dashicons;vertical-align:-3px}
+body.ss-workspace #ss-app .ss-print-label:hover{background:var(--ss-soft)}
+body.ss-workspace #ss-app .ss-ship-print{margin:0 0 12px}
+body.ss-workspace .ss-mega-more-tools{min-width:0}
+
+/* 0.62.6: every tool in the mega menu panel; a long list flows in two columns. */
+body.ss-workspace .ss-mega-more-tools.is-long{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px;align-content:start}
+body.ss-workspace .ss-mega-more-tools.is-long>h2{grid-column:1/-1}
+@media (max-width:1120px){body.ss-workspace .ss-mega-more-tools.is-long{grid-template-columns:1fr}}
+
+/* Return mode of the order list (0.62.7): the guide above the list; the exception only when a search finds nothing. */
+body.ss-workspace #ss-app .ss-return-mode{display:flex;gap:16px;align-items:flex-start;justify-content:space-between;margin:0 0 14px;padding:14px 16px;border:1px solid var(--ss-soft-2,#e0e7ff);border-inline-start:4px solid var(--ss-accent);border-radius:10px;background:var(--ss-soft)}
+body.ss-workspace #ss-app .ss-return-mode p{margin:4px 0 0}
+body.ss-workspace #ss-app .ss-return-none{display:grid;gap:6px;justify-items:start;margin-top:16px;padding-top:14px;border-top:1px solid var(--ss-line);text-align:start}
+/* StoreRuler product-family list: one clear parent row, indented options and a useful mobile card. */
+#ss-app .ss-products-list .ss-table tr[hidden]{display:none!important}
+#ss-app .ss-products-list .ss-table tr.ss-family-parent{background:#f2f6f5;border-top:1px solid #cbdad5}
+#ss-app .ss-products-list .ss-table tr.ss-family-parent .ss-product-name>.ss-button{color:#244f46;font-weight:700}
+#ss-app .ss-products-list .ss-table tr.ss-family-option td:nth-child(2){padding-inline-start:24px}
+#ss-app .ss-products-list .ss-table tr.ss-family-match{box-shadow:inset 3px 0 #247a69;background:#f6fbf9}
+@media(max-width:782px){#ss-app .ss-products-list .ss-table tr.ss-family-option{margin-inline-start:12px;min-width:0}#ss-app .ss-products-list .ss-table tr.ss-family-option td:nth-child(2){padding-inline-start:0}#ss-app .ss-products-list .ss-table tr.ss-family-parent{background:#edf5f1}}
+
+/* 0.65.1 home: a compact briefing, three sales KPIs and two balanced collection cards. */
+body.ss-workspace #ss-app .ss-home{gap:20px;min-width:0;width:100%}
+body.ss-workspace #ss-app .ss-home>[hidden]{display:none!important}
+body.ss-workspace #ss-app .ss-home-head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:18px 28px;padding:24px 28px;border:1px solid #dce1f4;border-radius:16px;background:linear-gradient(115deg,#fff 30%,#f1f3ff 100%);box-shadow:var(--ss-shadow-xs)}
+body.ss-workspace #ss-app .ss-home-head>div{min-width:0}
+body.ss-workspace #ss-app .ss-home-head h1{font-size:clamp(24px,2.4vw,32px)!important;letter-spacing:-.035em;line-height:1.2;margin:8px 0!important}
+body.ss-workspace #ss-app .ss-home-summary{font-size:13px;line-height:1.6;overflow-wrap:anywhere;max-width:64ch}
+body.ss-workspace #ss-app .ss-home-head .ss-eyebrow{color:var(--ss-accent);letter-spacing:.09em}
+body.ss-workspace #ss-app .ss-home-actions{justify-content:flex-end;gap:8px}
+body.ss-workspace #ss-app .ss-home-actions select{width:auto;min-width:82px;max-width:100%;padding-right:28px;text-overflow:ellipsis}
+body.ss-workspace #ss-app .ss-home-kpis{grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+body.ss-workspace #ss-app .ss-home-kpis>.ss-stat{grid-column:span 2;min-width:0;display:flex;flex-direction:column;gap:8px}
+body.ss-workspace #ss-app .ss-home-kpis>:is(.ss-stat-cash,.ss-stat-online){grid-column:span 3}
+body.ss-workspace #ss-app .ss-home-kpis>.ss-stat>.ss-spark{margin-top:auto}
+body.ss-workspace #ss-app .ss-home .ss-stat-label{line-height:1.5;overflow-wrap:anywhere}
+body.ss-workspace #ss-app .ss-home .ss-stat-value{font-size:clamp(22px,2.1vw,30px);overflow-wrap:anywhere;line-height:1.2}
+body.ss-workspace #ss-app .ss-home .ss-stat-meta{min-width:0;line-height:1.5}
+body.ss-workspace #ss-app .ss-home .ss-home-pipeline{grid-template-columns:repeat(3,minmax(0,1fr))}
+body.ss-workspace #ss-app .ss-home :is(.ss-home-card,.ss-home-grid,.ss-card-head,.ss-chart-box,.ss-card-foot,.ss-feed li>div){min-width:0}
+body.ss-workspace #ss-app .ss-home :is(.ss-card-head h2,.ss-card-note,.ss-mini span,.ss-worklist strong,.ss-worklist small,.ss-feed strong){overflow-wrap:anywhere}
+body.ss-workspace #ss-app .ss-home .ss-card-foot{display:flex;flex-wrap:wrap;gap:6px 14px;line-height:1.5}
+body.ss-workspace #ss-app .ss-home .ss-chart-donut{justify-content:center}
+body.ss-workspace #ss-app .ss-home .ss-chart-donut .ss-chart-legend{min-width:0;width:100%;flex:1 1 260px}
+body.ss-workspace #ss-app .ss-home .ss-chart-legend li{grid-template-columns:auto minmax(0,1fr) auto auto;gap:6px}
+body.ss-workspace #ss-app .ss-home .ss-chart-legend li>span{overflow-wrap:anywhere}
+body.ss-workspace #ss-app .ss-home .ss-chart-bars li{gap:6px 10px}
+body.ss-workspace #ss-app .ss-home .ss-feed small{overflow-wrap:anywhere}
+@media(max-width:1200px){body.ss-workspace #ss-app .ss-home-head{grid-template-columns:1fr}body.ss-workspace #ss-app .ss-home-actions{justify-content:flex-start}}
+@media(max-width:782px){body.ss-workspace #ss-app .ss-home-head{padding:20px}body.ss-workspace #ss-app .ss-home-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}body.ss-workspace #ss-app .ss-home-kpis>.ss-stat{grid-column:span 1}body.ss-workspace #ss-app .ss-home-kpis>.ss-stat-sales:nth-child(3){grid-column:span 2}body.ss-workspace #ss-app .ss-home-grid>.ss-home-card{grid-column:span 12}body.ss-workspace #ss-app .ss-home .ss-home-pipeline a{padding:12px 10px}}
+@media(max-width:480px){body.ss-workspace #ss-app .ss-home-head{padding:18px}body.ss-workspace #ss-app .ss-home-actions{width:100%}body.ss-workspace #ss-app .ss-home-actions>.ss-segment{width:100%}body.ss-workspace #ss-app .ss-home-kpis{grid-template-columns:1fr}body.ss-workspace #ss-app .ss-home-kpis>.ss-stat,body.ss-workspace #ss-app .ss-home-kpis>.ss-stat-sales:nth-child(3){grid-column:span 1}body.ss-workspace #ss-app .ss-home .ss-mini-grid{grid-template-columns:1fr}body.ss-workspace #ss-app .ss-home .ss-chart-legend li{grid-template-columns:auto minmax(0,1fr) auto}body.ss-workspace #ss-app .ss-home .ss-chart-legend small{grid-column:3}}
+
+/* 0.65.1: the bulk operation is the main workspace, with the original controls and preview gate. */
+body.ss-workspace #qvpp-bulk-app{max-width:1280px;margin-inline:auto}
+body.ss-workspace #qvpp-bulk-app .ss-bulk-config{border:1px solid #cbd6d0;border-top:4px solid var(--ss-accent,#a6472a);padding:26px;background:linear-gradient(120deg,#fff,#f8faf8);box-shadow:0 8px 26px #20332808}
+body.ss-workspace #qvpp-bulk-app .ss-bulk-config .qvp-card-t{font-size:20px;margin-bottom:8px}
+.ss-bulk-intro{font-size:14px;line-height:1.6;color:#536058;margin:0 0 18px}
+.ss-bulk-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:22px}
+.ss-bulk-group{padding:15px 12px;min-height:52px;text-align:start;border:1px solid #d6ddd7;background:white;color:#303b34;border-radius:8px;font-size:14px;font-weight:650;cursor:pointer}
+.ss-bulk-group[aria-pressed=true]{border-color:var(--ss-accent);background:var(--ss-soft);box-shadow:inset 3px 0 var(--ss-accent);color:var(--ss-accent)}
+.ss-bulk-group:focus-visible{outline:3px solid #2271b1;outline-offset:2px}
+body.ss-workspace #qvpp-bulk-app #qvpp-fm-op{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,.85fr) minmax(0,.75fr);align-items:start;gap:16px;background:none;border:0;padding:0;margin:0}
+.ss-bulk-control{min-width:0;display:grid;gap:8px}.ss-bulk-control[hidden]{display:none!important}.ss-bulk-control-label{font-size:12px;font-weight:700;color:#465449}
+body.ss-workspace #qvpp-bulk-app #qvpp-fm-op .ss-bulk-control :is(input,select){box-sizing:border-box;width:100%;min-width:0;max-width:none;min-height:46px;padding:10px 12px;border-color:#bbc8be;font-size:14px;background:#fff}
+#qvpp-bulk-app .qvpp-recipes{padding:12px 0;margin:0 0 18px;border-bottom:1px solid #dce3dd;flex-wrap:wrap}
+#qvpp-bulk-app .ss-bulk-preview-status{padding:12px 16px;border-radius:6px;background:#f0f5f1;color:#395043;font-size:14px;line-height:1.6}
+#qvpp-bulk-app.ss-bulk-needs-value .qvpp-diff-none{display:none}
+#qvpp-bulk-app .qvpp-diff-t{font-size:14px}#qvpp-bulk-app .qvpp-diff-t :is(th,td){padding:10px 12px}
+.ss-provider-prerequisite{padding:14px 16px;background:#fff5e5;border:1px solid #e3cfab;border-radius:8px;margin:14px 0}.ss-provider-prerequisite .ss-actions{margin-top:10px}
+.ss-account-archive{margin-top:24px;padding:16px;border:1px solid var(--ss-line);border-radius:8px}.ss-account-archive summary{font-size:13px;color:var(--ss-muted);cursor:pointer}
+@media(max-width:1000px){body.ss-workspace #qvpp-bulk-app #qvpp-fm-op{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){body.ss-workspace #qvpp-bulk-app .ss-bulk-config{padding:16px}.ss-bulk-groups{grid-template-columns:repeat(2,minmax(0,1fr))}body.ss-workspace #qvpp-bulk-app #qvpp-fm-op{grid-template-columns:1fr}.ss-provider-prerequisite .ss-actions{flex-wrap:wrap}}
+
+.ss-label-price-source{display:flex;align-items:center;flex-wrap:wrap;gap:10px;padding:14px 16px;margin:12px 0;background:var(--ss-soft,#f4f5ef);border:1px solid var(--ss-line,#d9d3c9);border-radius:8px}.ss-label-price-source select{min-height:42px;min-width:180px;font-size:14px}
+/* Counter discounts retain the native checkbox/save form, within the current StoreRuler surface. */
+body.ss-workspace .rpsw-app[data-screen=campaigns]{max-width:1240px;margin:0 auto;color:var(--ss-ink);font-family:var(--ss-font)}
+body.ss-workspace .rpsw-app[data-screen=campaigns] .rpsw-nav{display:none}
+body.ss-workspace .rpsw-app[data-screen=campaigns] .rpsw-camp-head{padding:26px;margin-bottom:22px;border:1px solid var(--ss-line);border-radius:10px;background:linear-gradient(110deg,#fff,#f1f5ee);gap:20px}
+body.ss-workspace .rpsw-app[data-screen=campaigns] .rpsw-camp-title{font-size:26px;color:var(--ss-ink);letter-spacing:-.025em}
+body.ss-workspace .rpsw-app[data-screen=campaigns] .rpsw-camp-sub{max-width:760px;font-size:14px;line-height:1.7;color:var(--ss-muted)}
+body.ss-workspace .rpsw-app[data-screen=campaigns] .rpsw-camp-count{border:1px solid #b9cdbe;background:#eaf3ec;color:#34563c;border-radius:7px;white-space:nowrap;padding:10px 14px}
+body.ss-workspace .rpsw-app[data-screen=campaigns] .rpsw-camp-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+body.ss-workspace .rpsw-app[data-screen=campaigns] .rpsw-camp-card{display:flex;align-items:center;gap:12px;min-height:78px;padding:18px;border:1px solid var(--ss-line);border-radius:8px;background:var(--ss-paper);box-shadow:none;transform:none;color:var(--ss-ink)}
+body.ss-workspace .rpsw-app[data-screen=campaigns] .rpsw-camp-card:has(input:checked){background:var(--ss-soft);border-color:var(--ss-accent);box-shadow:inset 3px 0 var(--ss-accent)}
+body.ss-workspace .rpsw-app[data-screen=campaigns] .rpsw-camp-card:focus-within{outline:3px solid #2271b1;outline-offset:2px}
+body.ss-workspace .rpsw-app[data-screen=campaigns] .rpsw-camp-ic{display:none}
+body.ss-workspace .rpsw-app[data-screen=campaigns] .rpsw-camp-card input[type=checkbox]{display:inline-block;position:static;opacity:1;width:18px;height:18px;min-width:18px;margin:0;accent-color:var(--ss-accent);clip:auto;clip-path:none}
+body.ss-workspace .rpsw-app[data-screen=campaigns] .rpsw-camp-lbl{font-size:15px;font-weight:650}
+body.ss-workspace .rpsw-app[data-screen=campaigns] .rpsw-camp-check{display:none}
+body.ss-workspace .rpsw-app[data-screen=campaigns] .rpsw-camp-actions{margin-top:22px;padding:18px 0;border-top:1px solid var(--ss-line);display:flex;flex-wrap:wrap;gap:12px}
+body.ss-workspace .rpsw-app[data-screen=campaigns] .rpsw-btn-primary{background:var(--ss-accent);border-color:var(--ss-accent);box-shadow:none;border-radius:6px;font-family:inherit}
+@media(max-width:1000px){body.ss-workspace .rpsw-app[data-screen=campaigns] .rpsw-camp-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:650px){body.ss-workspace .rpsw-app[data-screen=campaigns] .rpsw-camp-head{padding:18px;flex-wrap:wrap}body.ss-workspace .rpsw-app[data-screen=campaigns] .rpsw-camp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}body.ss-workspace .rpsw-app[data-screen=campaigns] .rpsw-camp-card{padding:12px;min-height:70px}}
+@media(min-width:783px){body.ss-workspace #ss-app .ss-product-catalogue td{padding:8px 10px}body.ss-workspace #ss-app .ss-product-catalogue .ss-actions{max-width:none;gap:4px;flex-wrap:nowrap}body.ss-workspace #ss-app .ss-product-catalogue .ss-actions .ss-button{font-size:11px;padding:5px 7px;white-space:nowrap;min-height:30px}body.ss-workspace #ss-app .ss-product-catalogue .ss-product-thumb{width:32px;height:32px}body.ss-workspace #ss-app .ss-product-catalogue .ss-product-name small{font-size:11px;margin-top:2px}body.ss-workspace #ss-app .ss-product-catalogue input[type=number]{min-height:32px;padding:5px 8px}body.ss-workspace #ss-app .ss-product-catalogue .ss-price-cell small{font-size:10px;line-height:1.3;margin-top:2px}}
