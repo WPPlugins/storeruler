@@ -5,7 +5,7 @@ Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.0
 Requires Plugins: woocommerce
-Stable tag: 1.2.350
+Stable tag: 1.2.351
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -291,6 +291,11 @@ While it is active, StoreRuler deletes time-limited data by itself: live carts a
 See the [StoreRuler privacy policy](https://storeruler.com/privacy/).
 
 == Changelog ==
+
+= 1.2.351 =
+
+* Upgrade page: the Pro plan's report list no longer mentions stock movements, the till report, accounting exports and sales by customer group, which come with Plus or Business.
+* Upgrade page: the "Most popular" label is gone.
 
 = 1.2.350 =
 

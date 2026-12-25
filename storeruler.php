@@ -4,7 +4,7 @@
  * Plugin Name: StoreRuler – Order Management & Back Office for WooCommerce
  * Plugin URI: https://storeruler.com/
  * Description: A back office for small WooCommerce shops: an order desk, pick lists, packing slips, product health, back-in-stock emails, live carts and reports.
- * Version: 1.2.350
+ * Version: 1.2.351
  * Author: Eren Labs
  * Author URI: https://erenlabs.net
  * Text Domain: storeruler
@@ -32,7 +32,7 @@ if ( defined( 'STORESUIT_VERSION' ) ) {
 }
 define( 'STORESUIT_FILE', __FILE__ );
 define( 'STORESUIT_DIR', __DIR__ . '/' );
-define( 'STORESUIT_VERSION', '1.2.350' );
+define( 'STORESUIT_VERSION', '1.2.351' );
 require_once __DIR__ . '/src/Licensing.php';
 // The Freemius instance, or Licensing's stand-in while Freemius is off. Declared inside the if, so it is not hoisted.
 if ( !function_exists( 'storeruler_fs' ) ) {

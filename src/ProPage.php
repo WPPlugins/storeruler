@@ -216,10 +216,9 @@ final class ProPage {
             'title'  => 'See sales, money and stock in detail',
             'text'   => 'A report library by period, channel, product, customer and stock, next to the money that came in and what is still due.',
             'points' => array(
-                'Sales by channel, payment method, place, product, brand and customer group',
-                'Stock levels, stock movements and low stock',
-                'Payments, collections and the till report for a day or a period',
-                'Accounting exports: sales, refunds, tax by rate and payments'
+                'Sales by channel, payment method, place, product and brand',
+                'Stock levels and low stock',
+                'Payments and collections for a day or a period'
             ),
             'shot'   => array(
                 'pro-shot-reports.png',
@@ -1083,8 +1082,6 @@ final class ProPage {
             echo '<article class="' . esc_attr( $class ) . '" aria-labelledby="ss-pro-plan-' . esc_attr( $key ) . '"><header><h3 id="ss-pro-plan-' . esc_attr( $key ) . '">' . esc_html( $plan['name'] ) . '</h3>';
             if ( $mine ) {
                 echo '<span class="ss-pro-badge is-current">' . esc_html( I18n::t( 'Your plan' ) ) . '</span>';
-            } elseif ( $key === 'plus' ) {
-                echo '<span class="ss-pro-badge is-popular">' . esc_html( I18n::t( 'Most popular' ) ) . '</span>';
             }
             echo '</header><p class="ss-pro-plan-for">' . esc_html( I18n::t( $plan['for'] ) ) . '</p>';
             echo '<p class="ss-pro-price is-yearly"><span class="ss-pro-amount">' . esc_html( self::money( $prices['yearly'], $currency ) ) . '</span> <span class="ss-pro-unit">' . esc_html( I18n::t( 'per year' ) ) . '</span></p>';
